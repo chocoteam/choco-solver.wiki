@@ -1,1 +1,1 @@
-Welcome to the Galak wiki!
+Bienvenue dans Galak!
