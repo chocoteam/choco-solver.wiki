@@ -55,3 +55,5 @@ Pour créer un tableau de 5 variables booléennes :
 Pour créer une matrice de 5x6 variables booléennes :
 
 `BoolVar[] bs = VariableFactory.boolMatrix("bs", 5, 6, solver);`
+
+## Variables graphes
