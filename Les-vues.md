@@ -3,11 +3,10 @@ Les vues sont des variables entières particulières, elles peuvent donc être u
 Leurs domaines sont implicitement définis par la (ou les) variable(s) impliquée(s) et l'opération définies.
 Les vues sont combinables : `IntVar x = Views.sqr(Views.abs(Views.sum(y,z)))`. 
 
-* x is a constante.
-
-`IntVar x = Views.fixed(1, solver);`
+* x is a constante : `IntVar x = Views.fixed(1, solver);`
 
 * x  = y + 2
+
 `IntVar x = Views.offset(y, 2);`
 
 * x = -y
