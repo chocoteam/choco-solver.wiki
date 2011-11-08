@@ -16,3 +16,6 @@ Pour ce faire, nous préconisons le fonctionnement suivant :
 ### Pour les non collaborateurs :
 
 Le principe reste le même, à une différence qu'une fourche doit être créée avant tout par le référent.
+
+
+**Pour simplifier le travail d'intégration, il est demandé à ce que les requêtes soit de taille suffisamment petite pour que leurs analyses efficacement.**  
