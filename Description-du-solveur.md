@@ -3,7 +3,7 @@ Certains éléments y sont remaniés, alors que d'autres restent très proches d
 
 # Le solveur
 
-L'objet `Solver` est l'élement centrale.
+L'objet `Solver` est l'élement charnière.
 
 On le construit de la manière suivante : 
 
