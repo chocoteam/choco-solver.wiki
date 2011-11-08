@@ -9,7 +9,7 @@ On le construit de la manière suivante :
 
 `Solver solver = new Solver();` 
 
-
+[Variables](https://github.com/cprudhom/Galak/wiki/Les-variables)
 
 # Contraintes
 
