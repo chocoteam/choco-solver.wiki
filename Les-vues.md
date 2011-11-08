@@ -1,4 +1,5 @@
-Les vues sont des variables particulières qui associent une transformation à une variable ([Views and Iterators for Generic Constraint Implementations](http://web.it.kth.se/~cschulte/paper.php?id=SchulteTack:CICLOPS:2005)).
+Ref.: [Views and Iterators for Generic Constraint Implementations](http://web.it.kth.se/~cschulte/paper.php?id=SchulteTack:CICLOPS:2005)
+
 Les vues sont des variables entières particulières, elles peuvent donc être utilisées dans les contraintes.
 Leurs domaines sont implicitement définis par la (ou les) variable(s) impliquée(s) et l'opération définies.
 Les vues sont combinables : `IntVar x = Views.sqr(Views.abs(Views.sum(y,z)))`. 
