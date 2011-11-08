@@ -13,7 +13,7 @@ Pour ce faire, nous préconisons le fonctionnement suivant :
 
 4. l'intégration d'un code faire l'objet d'une requête ("pull request") soumis à la revue de code des autres collaborateurs du projet.
 
-**Pour simplifier le travail d'intégration, il est demandé à ce que les requêtes soit de taille suffisamment petite pour que leurs analyses efficacement.** 
+**Pour simplifier le travail d'intégration, il est demandé que les requêtes soit de taille suffisamment petites pour que leurs analyses puissent être effectuées efficacement.** 
 
 ### Pour les non collaborateurs :
 
