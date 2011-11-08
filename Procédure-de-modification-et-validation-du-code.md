@@ -1,4 +1,4 @@
-Sur le projet Galak, voici la modus operandi du développement collaboratif.
+Voici la description du mode opératoire du développement collaboratif sur le projet Galak, .
 
 ### Pour les collaborateurs du projet :
 
