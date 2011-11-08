@@ -18,4 +18,5 @@ Pour ce faire, nous préconisons le fonctionnement suivant :
 ### Pour les non collaborateurs :
 
 Le principe reste le même, à une différence qu'une fourche doit être créée avant tout par le référent.
+La mise à jour de la fourche par rapport au master se fait via l'onglet Fork Queue sur l'interface web.
  
