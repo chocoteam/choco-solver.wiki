@@ -3,8 +3,6 @@ Ref.: [Views and Iterators for Generic Constraint Implementations](http://web.it
 Les vues sont des variables entières particulières, elles peuvent donc être utilisées dans les contraintes.
 Leurs domaines sont implicitement définis par la (ou les) variable(s) impliquée(s) et l'opération définies.
 
-Les vues sont combinables : `IntVar x = Views.sqr(Views.abs(Views.sum(y,z)))`. 
-
 * x is a constante : `IntVar x = Views.fixed(1, solver);`
 
 * x  = y + 2 :
@@ -27,3 +25,6 @@ Les vues sont combinables : `IntVar x = Views.sqr(Views.abs(Views.sum(y,z)))`.
 
 * x = max(y,z) :
 `IntVar x = Views.max(v1,v2);`
+
+
+Les vues sont combinables : `IntVar x = Views.sqr(Views.abs(Views.sum(y,z)))`. 
