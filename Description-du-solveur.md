@@ -10,7 +10,7 @@ On le construit de la manière suivante :
 `Solver solver = new Solver();` 
 
 # Variables
-A ce jour, Galak propose 2 types de variables principales, les variables entières et les variables graphes.
+A ce jour, il existe 2 types de variables, les variables entières et les variables graphes.
 
 ## Variables entières
 
