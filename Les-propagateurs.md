@@ -28,10 +28,11 @@ Step one, create a procedure printing the value removed :
         }
     }
 
-Step two, declare it:
+Step two, declare it in the propagator class:
 
-    MyProcedure myproc = new MyProcedure();
-    myproc.set(request.getVariable());
-    request.forEach(myproc);
-    forcePropagate();
+    final MyProcedure myproc = new MyProcedure();
+
+Step three, override the variable and iterate over removed values:
+
+    request.forEach(myproc.set(request.getVariable()));
 
