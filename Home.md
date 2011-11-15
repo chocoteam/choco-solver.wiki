@@ -1,7 +1,7 @@
 Bienvenue dans Galak!
 
-[Modification/Validation du code](https://github.com/cprudhom/Galak/wiki/Proc%C3%A9dure-de-modification-et-validation-du-code)
+[_fr_ Modification/Validation du code](https://github.com/cprudhom/Galak/wiki/Proc%C3%A9dure-de-modification-et-validation-du-code)
 
-[Annotations for propagators](https://github.com/cprudhom/PropAnn/wiki)
+[_en_ Annotations for propagators](https://github.com/cprudhom/PropAnn/wiki)
 
-[Description du solveur](https://github.com/cprudhom/Galak/wiki/Description-du-solveur)
+[_fr_ Description du solveur](https://github.com/cprudhom/Galak/wiki/Description-du-solveur)
