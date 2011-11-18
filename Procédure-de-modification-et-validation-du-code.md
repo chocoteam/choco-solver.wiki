@@ -17,7 +17,7 @@ Pour ce faire, nous préconisons le fonctionnement suivant :
 
 	* faire une pull request de cette nouvelle branche avec le master, **via l'interface web**
 
-4. une fois la pull request soumise, un autre collaborateur doit la valider, en ayant au préalable parcouru le code.
+4. une fois la pull request soumise, **deux autres collaborateurs** doivent ajouter un commentaire de validation (en ayant au préalable parcouru le code), le dernier pouvant la valider.
 
 **Pour simplifier le travail d'intégration, il est demandé que les requêtes soit de taille suffisamment petites pour que leurs analyses puissent être effectuées efficacement.** 
 
