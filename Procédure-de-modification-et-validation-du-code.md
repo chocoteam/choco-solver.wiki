@@ -9,9 +9,15 @@ Pour ce faire, nous préconisons le fonctionnement suivant :
 
 2. chaque branche est administré de manière autonome par le référent (commit, revert, etc.), 
 
-3. avant proposition d'intégration du code d'une branche au master, le référent doit s'assurer que les 2 branches sont synchronisées (les différences portent uniquement sur le sujet étudié dans la branche) 
+3. avant proposition d'intégration du code d'une branche, ex MY_WORK au master (pull request), le référent doit :
 
-4. l'intégration d'un code faire l'objet d'une requête ("pull request") soumis à la revue de code des autres collaborateurs du projet.
+	* s'assurer que sa branche MY_WORK est à jour avec le master,
+
+	* créer une branche temporaire prefixée avec "PR_": PR_MY_WORK
+
+	* faire une pull request de cette nouvelle branche avec le master, **via l'interface web**
+
+4. une fois la pull request soumise, un autre collaborateur doit la valider, en ayant au préalable parcouru le code.
 
 **Pour simplifier le travail d'intégration, il est demandé que les requêtes soit de taille suffisamment petites pour que leurs analyses puissent être effectuées efficacement.** 
 
