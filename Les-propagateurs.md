@@ -50,21 +50,21 @@ Cette procédure est passé à la requête pour être appliquée à chaque valeu
 
 1. Créer une procédure qui affiche dans la console la valeur supprimée:
 
-    private static class MyProcedure implements IntProcedure1<IntVar>{
+        private static class MyProcedure implements IntProcedure1<IntVar>{
 
-        IntVar var;
+            IntVar var;
 
-        @Override
-        public IntProcedure1 set(IntVar intVar) {
-            this.var = intVar;
-            return this;
+            @Override
+            public IntProcedure1 set(IntVar intVar) {
+                this.var = intVar;
+                return this;
+            }
+
+            @Override
+            public void execute(int i) throws ContradictionException {
+                System.out.printf("%d has been removed from the domain of %s\n", i, var);
+            }
         }
-
-        @Override
-        public void execute(int i) throws ContradictionException {
-            System.out.printf("%d has been removed from the domain of %s\n", i, var);
-        }
-    }
 
 2. La déclarer dans le propagateur:
 
