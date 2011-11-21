@@ -26,23 +26,19 @@ Dans ce cas, le filtrage rapide/fin peut être effectué au coup par coup dans l
 
 Réagit à un événement particulier intervenant sur l'une des variables impliquées dans le propagateur.
 
-La description des événements auxquels réagit un propagateur est faite via la méthode :
-
-`public int getPropagationConditions(int vIdx) `
-
-Celle ci permet d'indiquer, par variable (via `vIdx`, l'index de la variable dans le propagateur), le masque de réaction.
-
+La description des événements auxquels réagit un propagateur est faite via la méthode `public int getPropagationConditions(int vIdx) `, elle permet d'indiquer, par variable (via `vIdx`, l'index de la variable dans le propagateur), le masque de réaction du propagateur par variable impliquée.
 Par exemple, un propagateur réagissant uniquement à l'instanciation et à la modification de la borne inférieure (comme `PropGreaterOrEqualXC` par exemple) déclare le masque d'abonnement suivant: `EventType.INSTANTIATE.mask + EventType.INCLOW.mask`.
 Cela permet au propagateur de ne recevoir que les événements du type instanciation ou modification de la borne inférieure intervenant sur la variable `vIdx`.
 
+
 Une variable modifiée indique aux propagateurs qui la déclarent qu'elle a été modifiée. Pour ce faire, elle leur passe l'événement qu'elle a subi. 
 Cet événement est complexe: d'une part il mémorise les événements subis non encore traités par le propagateurs, mais il contient également les événements induits. 
-
 Lors de l'apple à `propagateOnRequest(...)`, cet événement complexe est passé en paramètre. Le propagateur se base alors lui pour réagir au mieux à l'événement subi. 
-ATTENTION : comme l'événement est complexe (agrégation des événements subis et induits), le propagateur peut réagir à plusieurs événement lors d'un appel (c'est d'ailleurs l'objectif). Au dévéloppeur du propagateur de tenir compte de cette information pour la traiter le plus efficacement.
+
+**ATTENTION** : comme l'événement est complexe (agrégation des événements subis et induits), le propagateur peut réagir à plusieurs événement lors d'un appel (c'est d'ailleurs l'objectif). Au dévéloppeur du propagateur de tenir compte de cette information pour la traiter le plus efficacement.
+
 
 `forcePropagate();` : cette méthode permet de schéduler l'appel au filtrage défini dans `propagate()` dans le moteur de propagation.
-
 
 
 ### How to get ...
