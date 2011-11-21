@@ -17,7 +17,7 @@ Applique le filtrage générale définit par la contrainte.
 Il s'agit d'étudier de filtrer les valeurs impossibles des domaines des variables impliquées.
 La plupart du temps, cette méthode n'est appelée qu'à la suite de la méthode `initialize()`, au réveil du propagateur.
 Pour certains propagateurs globaux (définis dans les contraintes globales), il est primordial, pour des raisons d'efficacité, de ne pas appliquer l'algorithme de filtrage sur chaque événement intervenant sur les variables impliquées. 
-Dans ce cas, le filtrage rapide/fin peut être effectué au coup par coup dans la méthode `propagateOnRequest(...)` (décrite ci-après) qui schédulera un appel à `propagate()`. Souvent, il est alors indispensable d'avoir traiter tous les événements fins avant de lancer l'algorithme de filtrage (ceci est gérer par défaut dans le moteur de propagation, mais peut-être redéfini). 
+Dans ce cas, le filtrage rapide/fin peut être effectué au coup par coup dans la méthode `propagate()` (décrite ci-après) qui schédulera un appel à `propagate()`. Souvent, il est alors indispensable d'avoir traiter tous les événements fins avant de lancer l'algorithme de filtrage (ceci est gérer par défaut dans le moteur de propagation, mais peut-être redéfini). 
 
 
 ## propagateOnRequest(...)
@@ -37,15 +37,18 @@ Lors de l'apple à `propagateOnRequest(...)`, cet événement complexe est pass�
 
 **ATTENTION** : comme l'événement est complexe (agrégation des événements subis et induits), le propagateur peut réagir à plusieurs événement lors d'un appel (c'est d'ailleurs l'objectif). Au dévéloppeur du propagateur de tenir compte de cette information pour la traiter le plus efficacement.
 
+## forcePropagate()
+`forcePropagate();`
 
-`forcePropagate();` : cette méthode permet de schéduler l'appel au filtrage défini dans `propagate()` dans le moteur de propagation.
+Cette méthode permet de schéduler l'appel au filtrage défini dans `propagate()` dans le moteur de propagation.
 
 
-### How to get ...
+### Comment obtenir ...
 
-**Removed values.** The removed values can be iterated and considered by the propagator by declaring a procedure (implementing `IntProcedure`, `IntProcedure1`, `IntProcedure2` or `IntProcedure3`).This procedure will be applied on each removed value.
+**Les valeurs supprimées.** Les valeurs supprimées d'une variable peuvent être itérées et traitées dans un propagateur en déclarant une **procédure** (implémentant `IntProcedure`, `IntProcedure1`, `IntProcedure2` ou `IntProcedure3`).
+Cette procédure est passé à la requête pour être appliquée à chaque valeur supprimée.
 
-Step one, create a procedure printing the value removed :
+1. Créer une procédure qui affiche dans la console la valeur supprimée:
 
     private static class MyProcedure implements IntProcedure1<IntVar>{
 
@@ -63,11 +66,11 @@ Step one, create a procedure printing the value removed :
         }
     }
 
-Step two, declare it in the propagator class:
+2. La déclarer dans le propagateur:
 
     final MyProcedure myproc = new MyProcedure();
 
-Step three, override the variable and iterate over removed values:
+3. La passer à la requête qui l'appliquera à chaque valeur supprimée:  
 
     request.forEach(myproc.set(request.getVariable()));
 
