@@ -68,9 +68,9 @@ Cette procédure est passé à la requête pour être appliquée à chaque valeu
 
 2. La déclarer dans le propagateur:
 
-    final MyProcedure myproc = new MyProcedure();
+        final MyProcedure myproc = new MyProcedure();
 
 3. La passer à la requête qui l'appliquera à chaque valeur supprimée:  
 
-    request.forEach(myproc.set(request.getVariable()));
+        request.forEach(myproc.set(request.getVariable()));
 
