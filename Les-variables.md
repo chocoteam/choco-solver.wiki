@@ -59,15 +59,15 @@ Pour créer une matrice de 5x6 variables booléennes :
 ## Variables graphes
 
 ### Graphe Relationnel (ou graphe de réification)
-On peut créer une variable graphe pour modéliser des relations liant d'autres variables. Pour cela il faut définir une Relation R:
+On peut utiliser une variable graphe `G` pour modéliser des relations liant d'autres variables `v`. Pour cela il faut définir une Relation `R`:
 
-- Chaque noeud x représente une variable v_x
+- Chaque noeud `x` du graphe représente une variable `v_x`
 
-- Chaque arc (x,y) représente l'application de la relation xRy
+- Chaque arc `(x,y)` du graphe représente l'application de la relation `xRy`
 
-- L'absence d'arc (x,y) peut représenter l'application de la négation de xRy ou rien du tout.
+- L'absence d'arc `(x,y)` peut représenter l'application de la négation de `xRy` ou rien du tout.
 
-Par exemple la contrainte `NValue` qui assure que `NVal` valeurs sont présentes dans un tableau `intVars` de variables entière se reformule ainsi:
+Par exemple la contrainte `NValue` qui assure que `NVal` valeurs sont présentes dans un tableau `intVars` de variables entières se reformule ainsi:
 
 `GraphRelation relation = GraphRelationFactory.equivalence(intVars);` // la sémantique d'un arc est la relation d'équivalence
 
