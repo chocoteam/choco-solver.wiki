@@ -1,5 +1,5 @@
 # Variables
-A ce jour, il existe 3 types de variables, les variables entières, les variables booléennes et les variables graphes.
+A ce jour, il existe 2 types de variables, les variables entières et les variables graphes.
 
 ## Variables entières
 
@@ -58,7 +58,7 @@ Pour créer une matrice de 5x6 variables booléennes :
 
 ## Variables graphes
 
-### Graphe Relationnel ou Réifié
+### Graphe Relationnel (ou graphe de réification)
 On peut créer une variable graphe pour modéliser des relations liant d'autres variables. Pour cela il faut définir une Relation R:
 
 - Chaque noeud x représente une variable v_x
