@@ -1,5 +1,5 @@
 # Variables
-A ce jour, il existe 2 types de variables, les variables entières et les variables graphes.
+A ce jour, il existe 3 types de variables, les variables entières, les variables booléennes et les variables graphes.
 
 ## Variables entières
 
@@ -57,3 +57,15 @@ Pour créer une matrice de 5x6 variables booléennes :
 `BoolVar[] bs = VariableFactory.boolMatrix("bs", 5, 6, solver);`
 
 ## Variables graphes
+
+### Graphe Relationnel ou Réifié
+On peut créer une variable graphe pour modéliser des relations liant d'autres variables. Pour cela il faut définir une Relation R:
+- Chaque noeud x représente une variable v_x
+- Chaque arc (x,y) représente l'application de la relation xRy
+- L'absence d'arc (x,y) peut représenter l'application de la négation de xRy ou rien du tout.
+Par exemple la contrainte 'NValue' qui assure que 'NVal' valeurs sont présentes dans un tableau 'intVars' de variables entière se reformule ainsi:
+'GraphRelation relation = GraphRelationFactory.equivalence(intVars);' // la sémantique d'un arc est la relation d'équivalence
+'GraphConstraint graphNValues = makeConstraint(intVars, relation, solver);'// création d'une contrainte de graphe assurant la relation d'équivalence
+'graphNValues.addProperty(GraphProperty.K_CLIQUES, NVal);' // reformulation de NValues : le graphe contient 'NVal' cliques
+L'élégance de ce modèle est qu'il reste le même dans le cas de variables vectorielles ('NVector')
+On voit peut voir cela comme une reformulation réifiée du problème (l'arc (x,y) est présent ssi x=y) mais à la différence d'une telle décomposition, ici le problème est traité de manière globale à l'aide d'algorithmes issus de la Théorie des Graphes 
