@@ -21,4 +21,4 @@ Leurs domaines sont implicitement définis par la (ou les) variable(s) impliqué
 `IntVar x = Views.sqr(y);`
 
 
-Les vues sont combinables : `IntVar x = Views.sqr(Views.abs(Views.sum(y,z)))`. 
+Les vues sont combinables : `IntVar x = Views.sqr(Views.offset(Views.scale(y,2),5))`. 
