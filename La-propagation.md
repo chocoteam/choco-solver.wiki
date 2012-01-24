@@ -1,5 +1,6 @@
 ![SearchLoop -> PropEngine : fix point
-PropEngine -> FineRecorder : execute one
+loop until FP reached
+PropEngine -> FineRecorder : execute one by one
 note right of FineRecorder : freeze delta monitor
 FineRecorder -> Propagator : propagate
 note right of Propagator : filtering algo
@@ -12,7 +13,21 @@ note right of FineRecorder: update delta monitor // last = size()
 note right of FineRecorder: schedule
 FineRecorder -> Variable :
 Variable -> Propagator :
+note right of Propagator : force propagation
+Propagator -> CoarseRecorder : notify
+note right of CoarseRecorder : lazy clear
+note right of CoarseRecorder : record event
+note right of CoarseRecorder : schedule
+CoarseRecorder -> Propagator :
 Propagator -> FineRecorder : 
 note right of FineRecorder : unfreeze delta monitor // first = last = size()
 FineRecorder -> PropEngine :
-PropEngine -> SearchLoop :](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=U2VhcmNoTG9vcCAtPiBQcm9wRW5naW5lIDogZml4IHBvaW50CgAMCy0-IEZpbmVSZWNvcmRlciA6IGV4ZWN1dGUgb25lCm5vdGUgcmlnaHQgb2YAGRBmcmVlemUgZGVsdGEgbW9uaXRvcgoAQA0AewdhZ2F0b3IgOiBwAAYHAEkQABgNZmlsdGVyaW5nIGFsZ28AgScFADoHLT4gVmFyaWFibGUgOiBtb2RpZnkAgRQPABgIOiB1cGRhdGUgZG9tYWluCgAvCQCBYQ86IG5vdGlmeSBhbGwgYnV0IENBVVNFAIFdGzogbGF6eSBjbGVhcgAKHXIAgk0FIGV2ZW50ADMdAIEhCACCOwwgLy8gbGFzdCA9IHNpemUoKQB1HXNjaGVkdWxlAIJsEQCCJAoAgXQNAIMIDACCUQ8Ag30PAINjHnVuAINvFCAvLyBmaXIAgTgFAIE2DgCECBQAhRYIAIUFDwCFPAs6&s=napkin)
+PropEngine -> CoarseRecorder : execute one
+note right of CoarseRecorder : activate if necessary
+note right of CoarseRecorder : promote event if fine events scheduled
+note right of CoarseRecorder : propagate Propagator //...
+CoarseRecorder -> FineRecorder : virtually execute
+FineRecorder -> CoarseRecorder : 
+CoarseRecorder -> PropEngine :
+end
+PropEngine -> SearchLoop :](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=U2VhcmNoTG9vcCAtPiBQcm9wRW5naW5lIDogZml4IHBvaW50Cmxvb3AgdW50aWwgRlAgcmVhY2hlZAoAIgstPiBGaW5lUmVjb3JkZXIgOiBleGVjdXRlIG9uZSBieSBvbmUKbm90ZSByaWdodCBvZgAgEGZyZWV6ZSBkZWx0YSBtb25pdG9yCgBHDQCBGAdhZ2F0b3IgOiBwAAYHAEkQABgNZmlsdGVyaW5nIGFsZ28AgS4FADoHLT4gVmFyaWFibGUgOiBtb2RpZnkAgRQPABgIOiB1cGRhdGUgZG9tYWluCgAvCQCBaA86IG5vdGlmeSBhbGwgYnV0IENBVVNFAIFdGzogbGF6eSBjbGVhcgAKHXIAglQFIGV2ZW50ADMdAIEhCACCOwwgLy8gbGFzdCA9IHNpemUoKQB1HXNjaGVkdWxlAIJsEQCCJAoAgXQNAIMIDACCbR1vcmNlAIMsCWlvbgCCfg9Db2FycwCENgwAgkYGAIQnDwAVEQCCKBkAPxEAgikbAGsRAIF8CQCBBw8AgWAQAIRCDgCFdA8AhVMedW4AhV8UIC8vIGZpcgCDKAUAgyYOAIV4FACHIwgAhnwPAII6EQCHAgsAgjAgYWN0aXZhdGUgaWYgbmVjZXNzYXIAgmQhcHJvbW90ZQCFGgYgaWYgZmluAAcHcwCESAlkACMjAIdLBgCHXAwvLy4uLgCCdBMAiGAPdmlydHVhbGx5AIhxCACIKxEAhE8RAINFFwCCSwllbgCJUxAAiiELOg&s=napkin)
