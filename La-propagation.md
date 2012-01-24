@@ -1,3 +1,5 @@
+## Boucle principale
+
 ![SearchLoop -> PropEngine : propagate
 loop fix point
 loop execute all
@@ -12,6 +14,8 @@ CoarseRecorder -> PropEngine :
 end
 end
 PropEngine -> SearchLoop :](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=U2VhcmNoTG9vcCAtPiBQcm9wRW5naW5lIDogcHJvcGFnYXRlCmxvb3AgZml4IHBvaW50AAkGZXhlY3V0ZSBhbGwKACwLLT4gRmluZVJlY29yZGVyIDogCm5vdGUgcmlnaHQgb2YADhAAQAcKACgNAHsPCmVuZABnDm9uZQBmD0NvYXJzAFwbAA8RAHEIACoPAGcUZW5kAIFUDwCCKws6&s=modern-blue)
+
+## Gestion des événements fins
 
 ![PropEngine -> FineRecorder : execute
 FineRecorder -> Propagator : propagate
@@ -35,6 +39,8 @@ Propagator -> FineRecorder :
 note right of FineRecorder : unfreeze delta monitor // first = last = size()
 FineRecorder -> PropEngine :](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=UHJvcEVuZ2luZSAtPiBGaW5lUmVjb3JkZXIgOiBleGVjdXRlCgAKDS0-IFByb3BhZ2F0b3IgOiBwAAYHZQpub3RlIHJpZ2h0IG9mABcOZmlsdGVyaW5nIGFsZ28KADYLLT4gVmFyaWFibGUgOiBtb2RpZnkAOw8AGAg6IHVwZGF0ZSBkb21haW4KAC8JAIErDzogbm90aWZ5IGFsbCBidXQgQ0FVU0UAgRAPACMObGF6eSBjbGVhcgAKHXIAghcFIGV2ZW50ADMdAIEhCGVsdGEgbW9uaXRvciAvLyBsYXN0ID0gc2l6ZSgpAHUdc2NoZWR1bACCaxIAgiQKAIF0DQCDCAwAgm0db3JjZQCDLAlpb24Agn4PQ29hcnMAg3kMAIJGBgCDTg8AFREAgigZAD8RAIIpGwBrEQCBfAkAgQcPAIFgEACEQg4AhTcPAINeGyA6IHVuZnJlZXoAgxkTZmlyAIMoBQCDJg4AhXgUAIY6Bzo&s=modern-blue)
 
+## Gestion des événements vulgaires
+
 ![PropEngine -> CoarseRecorder : execute one
 note right of CoarseRecorder : activate if necessary
 note right of CoarseRecorder : promote event if fine events scheduled
@@ -57,6 +63,7 @@ note right of FineRecorder : unschedule
 FineRecorder -> CoarseRecorder : 
 CoarseRecorder -> PropEngine :](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=UHJvcEVuZ2luZSAtPiBDb2Fyc2VSZWNvcmRlciA6IGV4ZWN1dGUgb25lCm5vdGUgcmlnaHQgb2YAGRJhY3RpdmF0ZSBpZiBuZWNlc3NhcnkAFSBwcm9tb3RlIGV2ZW50IGlmIGZpbgAHB3Mgc2NoZWR1bGVkCgCBCQ8tPiBQcm9wYWdhdG8APwcACAUAgRQQABgNZmlsdGVyaW5nIGFsZ28KADYLLT4gVmFyaWFibGUgOiBtb2RpZgCBKRAAGAg6IHVwZGF0ZSBkb21haW4KAC8JLT4gRmluAIIyCTogbm90aWZ5IGFsbCBidXQgQ0FVU0UAgjQPACMObGF6eSBjbGVhcgAKHXIAgxgFAIIrBgAzHQCBIQhlbHRhIG1vbml0b3IgLy8gbGFzdCA9IHNpemUoKQB1HQCCeAgKAIFODACCIA4AgXQNAIMIDACCUQ8AhEgRAINAEwBZDTogdmlydHVhbGx5AIR9CACCIxsgOgCCNAYAgXYhIDogdW5mcmVlegCCCw8AFCAAgXMZAIE2JACGWgs6&s=modern-blue)
 
+## Vue globale
 ![SearchLoop -> PropEngine : fix point
 loop until FP reached
 PropEngine -> FineRecorder : execute one by one
