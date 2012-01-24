@@ -77,3 +77,26 @@ Par exemple la contrainte `NValue` qui assure que `NVal` valeurs sont présentes
 
 L'élégance de ce modèle est qu'il reste le même dans le cas de variables vectorielles (`NVector`)
 On voit peut voir cela comme une reformulation réifiée du problème (l'arc (x,y) est présent ssi x=y) mais à la différence d'une telle décomposition, ici le problème est traité de manière globale à l'aide d'algorithmes issus de la Théorie des Graphes.
+
+## Diagramme de séquence de modification d'une variable
+
+![Cause -> Variable : modify
+loop for each recorder
+Variable -> Recorder : before modification
+Recorder -> Variable:
+end
+alt : inconsistent
+Variable -> Explainer : explain FAIL
+else : consistent
+note over Variable: remove values\n maintain delta\n compute event
+alt : promotion
+note over Variable : forget CAUSE
+end
+loop for each recorder
+Variable -> Recorder : after modification
+note over Recorder: notify
+Recorder -> Variable :
+end
+Variable -> Explainer : explain SUCCESS
+Explainer -> Variable:
+Variable -> Cause: ](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=Q2F1c2UgLT4gVmFyaWFibGUgOiBtb2RpZnkKbG9vcCBmb3IgZWFjaCByZWNvcmRlcgoAIAktPiBSAA4HIDogYmVmb3JlADYGaWNhdGlvbgoAFgkAVQs6CmVuZAphbHQgOiBpbmNvbnNpc3RlbnQASw1FeHBsYWluAFQFZQAGBiBGQUlMCmVsc2UgOiAALAtub3RlIG92ZXIAWAogcmVtb3ZlIHZhbHVlc1xuIG1haW50YWluIGRlbHRhXG4gY29tcHV0ZSBldmVudACBBgdwcm9tbwCBMgUAQRIgOiBmb3JnZXQgQ0FVU0UAgT4FAIFxLmFmdGVyAIIQDgCBMAoAgj8IOiBub3RpZnkAgiQVIACCNAYAggcgU1VDQ0VTUwoAgjkKAIJwDQCDMgwAg3cFOiA&s=modern-blue)
