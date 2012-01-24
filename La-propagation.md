@@ -25,7 +25,6 @@ note right of Variable: update domain
 Variable -> FineRecorder: notify all but CAUSE
 note right of FineRecorder: lazy clear
 note right of FineRecorder: record event
-note right of FineRecorder: update delta monitor // last = size()
 note right of FineRecorder: schedule
 FineRecorder -> Variable :
 Variable -> Propagator :
@@ -36,8 +35,8 @@ note right of CoarseRecorder : record event
 note right of CoarseRecorder : schedule
 CoarseRecorder -> Propagator :
 Propagator -> FineRecorder : 
-note right of FineRecorder : unfreeze delta monitor // first = last = size()
-FineRecorder -> PropEngine :](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=UHJvcEVuZ2luZSAtPiBGaW5lUmVjb3JkZXIgOiBleGVjdXRlCgAKDS0-IFByb3BhZ2F0b3IgOiBwAAYHZQpub3RlIHJpZ2h0IG9mABcOZmlsdGVyaW5nIGFsZ28KADYLLT4gVmFyaWFibGUgOiBtb2RpZnkAOw8AGAg6IHVwZGF0ZSBkb21haW4KAC8JAIErDzogbm90aWZ5IGFsbCBidXQgQ0FVU0UAgRAPACMObGF6eSBjbGVhcgAKHXIAghcFIGV2ZW50ADMdAIEhCGVsdGEgbW9uaXRvciAvLyBsYXN0ID0gc2l6ZSgpAHUdc2NoZWR1bACCaxIAgiQKAIF0DQCDCAwAgm0db3JjZQCDLAlpb24Agn4PQ29hcnMAg3kMAIJGBgCDTg8AFREAgigZAD8RAIIpGwBrEQCBfAkAgQcPAIFgEACEQg4AhTcPAINeGyA6IHVuZnJlZXoAgxkTZmlyAIMoBQCDJg4AhXgUAIY6Bzo&s=modern-blue)
+note right of FineRecorder : unfreeze delta monitor
+FineRecorder -> PropEngine :](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=UHJvcEVuZ2luZSAtPiBGaW5lUmVjb3JkZXIgOiBleGVjdXRlCgAKDS0-IFByb3BhZ2F0b3IgOiBwAAYHZQpub3RlIHJpZ2h0IG9mABcOZmlsdGVyaW5nIGFsZ28KADYLLT4gVmFyaWFibGUgOiBtb2RpZnkAOw8AGAg6IHVwZGF0ZSBkb21haW4KAC8JAIErDzogbm90aWZ5IGFsbCBidXQgQ0FVU0UAgRAPACMObGF6eSBjbGVhcgAKHXIAghcFIGV2ZW50ADMdc2NoZWR1bACCKRIAgWIKAIEyDQCCRgwAgisdb3JjZQCCaglpb24AgjwPQ29hcnMAgzcMAIIEBgCDDA8AFREAgWYZAD8RAIFnGwBrEQCBfAkAgQcPAIFgEACEAA4AhHUPAIMcGyA6IHVuZnJlZXplIGRlbHRhIG1vbml0b3IAhRwVAIVfBzo&s=modern-blue)
 
 
 ## Gestion des événements vulgaires
