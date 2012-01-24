@@ -64,7 +64,8 @@ FineRecorder -> CoarseRecorder :
 CoarseRecorder -> PropEngine :](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=UHJvcEVuZ2luZSAtPiBDb2Fyc2VSZWNvcmRlciA6IGV4ZWN1dGUgb25lCm5vdGUgcmlnaHQgb2YAGRJhY3RpdmF0ZSBpZiBuZWNlc3NhcnkAFSBwcm9tb3RlIGV2ZW50IGlmIGZpbgAHB3Mgc2NoZWR1bGVkCgCBCQ8tPiBQcm9wYWdhdG8APwcACAUAgRQQABgNZmlsdGVyaW5nIGFsZ28KADYLLT4gVmFyaWFibGUgOiBtb2RpZgCBKRAAGAg6IHVwZGF0ZSBkb21haW4KAC8JLT4gRmluAIIyCTogbm90aWZ5IGFsbCBidXQgQ0FVU0UAgjQPACMObGF6eSBjbGVhcgAKHXIAgxgFAIIrBgAzHQCBIQhlbHRhIG1vbml0b3IgLy8gbGFzdCA9IHNpemUoKQB1HQCCeAgKAIFODACCIA4AgXQNAIMIDACCUQ8AhEgRAINAEwBZDTogdmlydHVhbGx5AIR9CACCIxsgOgCCNAYAgXYhIDogdW5mcmVlegCCCw8AFCAAgXMZAIE2JACGWgs6&s=modern-blue)
 
 ## Vue globale
-![SearchLoop -> PropEngine : fix point
+
+SearchLoop -> PropEngine : fix point
 loop until FP reached
 PropEngine -> FineRecorder : execute one by one
 note right of FineRecorder : freeze delta monitor
@@ -99,4 +100,4 @@ note right of FineRecorder : unschedule
 FineRecorder -> CoarseRecorder : 
 CoarseRecorder -> PropEngine :
 end
-PropEngine -> SearchLoop :](http://www.websequencediagrams.com)
+PropEngine -> SearchLoop :
