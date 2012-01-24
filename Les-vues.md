@@ -20,11 +20,5 @@ Leurs domaines sont implicitement définis par la (ou les) variable(s) impliqué
 * x = y^2 :
 `IntVar x = Views.sqr(y);`
 
-* x = y + z :
-`IntVar x = Views.sum(y,z);`
-
-* x = max(y,z) :
-`IntVar x = Views.max(v1,v2);`
-
 
 Les vues sont combinables : `IntVar x = Views.sqr(Views.abs(Views.sum(y,z)))`. 
