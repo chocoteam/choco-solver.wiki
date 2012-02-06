@@ -1,4 +1,6 @@
-Voici la description du mode opératoire du développement collaboratif sur le projet Galak, .
+Voici la description du mode opératoire du développement collaboratif sur le projet Galak.
+
+On se base sur les instructions décrites [ici](http://nvie.com/posts/a-successful-git-branching-model/).
 
 ### Pour les collaborateurs du projet :
 
