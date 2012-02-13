@@ -9,7 +9,7 @@ Pour ce faire, nous préconisons le fonctionnement suivant :
 
 1. création d'une branche par sujet étudié (propEngine, explanations, etc.) avec un développeur référent par branche (son créateur),
 
-2. chaque branche est administré de manière autonome par le référent (commit, revert, etc.), 
+2. chaque branche est administrée de manière autonome par le référent (commit, revert, etc.), 
 
 3. avant proposition d'intégration du code d'une branche, ex MY_WORK au master (pull request), le référent doit :
 
