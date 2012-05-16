@@ -21,7 +21,7 @@ Pour ce faire, nous préconisons le fonctionnement suivant :
 
 4. une fois la pull request soumise, **deux autres collaborateurs** doivent ajouter un commentaire de validation (en ayant au préalable parcouru le code), le dernier pouvant la valider.
 
-**Pour simplifier le travail d'intégration, il est demandé que les requêtes soit de taille suffisamment petites pour que leurs analyses puissent être effectuées efficacement.** 
+**Pour simplifier le travail d'intégration, il est demandé que les requêtes soient de taille suffisamment petite pour que leurs analyses puissent être effectuées efficacement.** 
 
 ### Pour les non collaborateurs :
 
