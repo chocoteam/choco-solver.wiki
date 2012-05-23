@@ -4,7 +4,7 @@ Large Neighborhood Search (LNS) is a meta-heuristic which consists in iterativel
 ## Decomposed LNS
 In some problems (e.g. the TSP) a solution can be split into disjoint subproblems. This enables to solve them simultaneously using the distributed framework `Abstract_Parallel_Master / Abstract_Parallel_Slave`: 
 
-1 - The master finds a solution, 
+1) The master finds a solution, 
 
 2 - create `n` slaves
 
