@@ -18,7 +18,7 @@ In some problems (e.g. the TSP) a solution can be split into disjoint subproblem
 
 ## Not Decomposed LNS
 
-If distributed subproblems do not form a decomposition of the initial problem, i.e. slaves cannot be aggregated, then the previous framework if step 5 becomes:
+If distributed subproblems do not form a decomposition of the initial problem, i.e. slaves cannot be aggregated, then the previous framework can be used if step 5 is turned into:
 
 5) When all slaves did their job, the master gets the best solution and set it as the current best solution
 
