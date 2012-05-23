@@ -1,10 +1,16 @@
-Large Neighborhood Search (LNS) is a meta-heuristic which consists in iteratively fixing some variables and solving the associated subproblem. 
+Large Neighborhood Search (LNS) is a meta-heuristic which consists in iteratively fixing some variables (and relaxing others) and solving the associated subproblem. 
 
 # Distributed LNS
+## Decomposed LNS
+In some problems (e.g. the TSP) a solution can be split in disjoint subproblems. This enables to solve them simultaneously using the distributed framework `Abstract_Parallel_Master / Abstract_Parallel_Slave`: 
+1 - The master finds a solution, 
+2 - create `n` slaves
+3 - Set the input data of the slaves
+4 - Each slave use a new Thread to create a model and solve its subproblem (since they are disjoints, parallelism does not bring much synchronization issues) and informs the master when it has finished
+5 - When all slaves did their job, the master aggregates slaves' solution to get a new (at least better) solution
+6 - Update the decomposition policy and go to step 3
 
 # Sequential LNS
-
-## Basics
 
 Setting up a LNS is very easy in Galak. It basically consists in a few steps:
 1 - Create a `Solver` and encode the model for a complete search
@@ -12,6 +18,8 @@ Setting up a LNS is very easy in Galak. It basically consists in a few steps:
 3 - Implement abstract methods of the monitor
 4 - Execute your program
 
-The only difficult part is step 3 where you must decide how to run your LNS:
+The only difficult part is step 3 where you must answer some conception questions:
 - When should I trigger the LNS? When to reset the search?
 - How many and which variables should I fix? 
+
+The Abstract_LNS_Monitor starts when a solution has been found. Thus if the problem is not feasible, the model can prove it. Then, the LNS can start in order to converge fast to good solutions. When it gets trapped into a local optimum, it decreases the amount of fixed variables, until 0 which enables an optimality proof. This behavior is well suited when the objective bounds are far from the optimal value and when the cost based filtering is powerful => LNS enables to get good bounds quickly in order to prove optimality efficiently
