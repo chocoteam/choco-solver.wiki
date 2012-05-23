@@ -14,7 +14,7 @@ In some problems (e.g. the TSP) a solution can be split into disjoint subproblem
 
 5) When all slaves did their job, the master aggregates slaves' solution to get a new (at least better) solution
 
-6) Update the decomposition policy and go to step 3
+6) Update the decomposition policy and go to step 3)
 
 # Sequential LNS
 
