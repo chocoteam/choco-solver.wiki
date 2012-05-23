@@ -12,9 +12,15 @@ In some problems (e.g. the TSP) a solution can be split into disjoint subproblem
 
 4) Each slave use a new Thread to create a model and solve its subproblem (since they are disjoints, parallelism does not bring much synchronization issues) and informs the master when it has finished
 
-5) When all slaves did their job, the master aggregates slaves' solution to get a new (at least better) solution
+5) When all slaves did their job, the master aggregates slaves' solution to get a new (at least better) solution that is now the current best solution
 
 6) Update the decomposition policy and go to step 3)
+
+## Not Decomposed LNS
+
+If distributed subproblems do not form a decomposition of the initial problem, i.e. slaves cannot be aggregated, then the previous framework if step 5 becomes:
+
+5) When all slaves did their job, the master gets the best solution and set it as the current best solution
 
 # Sequential LNS
 
