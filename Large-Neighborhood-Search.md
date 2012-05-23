@@ -1,8 +1,8 @@
 Large Neighborhood Search (LNS) is a meta-heuristic which consists in iteratively fixing some variables and solving the associated subproblem. 
 
-### Distributed LNS
+# Distributed LNS
 
-### Sequential LNS
+# Sequential LNS
 
 ## Basics
 
