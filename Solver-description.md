@@ -19,7 +19,7 @@ The object `Solver` is the key component. It is built as following:
 
 [Propagation](https://github.com/cprudhom/Galak/wiki/Propagation) 
 
-[Resolution](https://github.com/cprudhom/Galak/wiki/La-resolution)
+[Resolution](https://github.com/cprudhom/Galak/wiki/Resolution)
 
 # Resolution policies
 
