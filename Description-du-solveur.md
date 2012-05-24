@@ -20,13 +20,19 @@ The solver try to find a feasible solution through the command `solver.findSolut
 * ESat.FALSE if the problem has no solution.
 * ESat.UNDIFINED if the solver was neither able to find a solution, nor to prove unfeasibility, in the given amount of resource (time limit, fail limit...).
 
-Optimization
+### Optimization
 
-The solver try to find an optimal solution through the command `solver.findSolution()` which returns:
+The solver try to find an optimal solution through the command `solver.findOptimalSolution(ResolutionPolicy, objectiveVariable)` which returns:
 * ESat.TRUE if an optimal solution has been found and proved to be optimal.
 * ESat.FALSE if the problem has no solution.
-* ESat.UNDIFINED if the solver was neither able to find a solution, nor to prove unfeasibility/optimality, in the given amount of resource (time limit, fail limit...).
+* ESat.UNDIFINED if the solver was neither able to find a solution, nor to prove unfeasibility/optimality, in the given amount of resource (time limit).
 
-Restarts
+objectiveVariable is an `IntVar` representing an objective function while ResolutionPolicy is either `MINIMIZE`, either `MAXIMIZE`.
+
+### Tuning the search
+
+#### Restarts
+
+#### LNS
 
 [`en` Large Neighborhood Search](https://github.com/cprudhom/Galak/wiki/Large-Neighborhood-Search)
