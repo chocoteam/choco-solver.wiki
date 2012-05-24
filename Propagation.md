@@ -1,4 +1,4 @@
-## Boucle principale
+## Main loop
 
 ![SearchLoop -> PropEngine : propagate
 loop fix point
@@ -15,7 +15,7 @@ end
 end
 PropEngine -> SearchLoop :](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=U2VhcmNoTG9vcCAtPiBQcm9wRW5naW5lIDogcHJvcGFnYXRlCmxvb3AgZml4IHBvaW50AAkGZXhlY3V0ZSBhbGwKACwLLT4gRmluZVJlY29yZGVyIDogCm5vdGUgcmlnaHQgb2YADhAAQAcKACgNAHsPCmVuZABnDm9uZQBmD0NvYXJzAFwbAA8RAHEIACoPAGcUZW5kAIFUDwCCKws6&s=modern-blue)
 
-## Gestion des événements fins
+## Fine events management
 
 ![PropEngine -> FineRecorder : execute
 FineRecorder -> Propagator : propagate
@@ -39,7 +39,7 @@ note right of FineRecorder : unfreeze delta monitor
 FineRecorder -> PropEngine :](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=UHJvcEVuZ2luZSAtPiBGaW5lUmVjb3JkZXIgOiBleGVjdXRlCgAKDS0-IFByb3BhZ2F0b3IgOiBwAAYHZQpub3RlIHJpZ2h0IG9mABcOZmlsdGVyaW5nIGFsZ28KADYLLT4gVmFyaWFibGUgOiBtb2RpZnkAOw8AGAg6IHVwZGF0ZSBkb21haW4KAC8JAIErDzogbm90aWZ5IGFsbCBidXQgQ0FVU0UAgRAPACMObGF6eSBjbGVhcgAKHXIAghcFIGV2ZW50ADMdc2NoZWR1bACCKRIAgWIKAIEyDQCCRgwAgisdb3JjZQCCaglpb24AgjwPQ29hcnMAgzcMAIIEBgCDDA8AFREAgWYZAD8RAIFnGwBrEQCBfAkAgQcPAIFgEACEAA4AhHUPAIMcGyA6IHVuZnJlZXplIGRlbHRhIG1vbml0b3IAhRwVAIVfBzo&s=modern-blue)
 
 
-## Gestion des événements vulgaires
+## Coarse events management
 
 ![PropEngine -> CoarseRecorder : execute one
 note right of CoarseRecorder : activate if necessary
