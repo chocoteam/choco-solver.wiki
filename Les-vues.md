@@ -1,7 +1,7 @@
 Ref.: [Views and Iterators for Generic Constraint Implementations](http://web.it.kth.se/~cschulte/paper.php?id=SchulteTack:CICLOPS:2005)
 
-Les vues sont des variables entières particulières, elles peuvent donc être utilisées dans les contraintes.
-Leurs domaines sont implicitement définis par la (ou les) variable(s) impliquée(s) et l'opération définies.
+Views are particular integer variables, they can be used inside constraints.
+Their domains are implicitly defined by a function and implied variables.
 
 * x is a constante : `IntVar x = Views.fixed(1, solver);`
 
@@ -21,4 +21,4 @@ Leurs domaines sont implicitement définis par la (ou les) variable(s) impliqué
 `IntVar x = Views.sqr(y);`
 
 
-Les vues sont combinables : `IntVar x = Views.sqr(Views.offset(Views.scale(y,2),5))`. 
+Views can be combined : `IntVar x = Views.sqr(Views.offset(Views.scale(y,2),5))`. 
