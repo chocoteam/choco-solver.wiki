@@ -110,8 +110,6 @@ For instance the global constraint `NValue(V,N)` which ensures that variables in
 
 The good thing is that such a model remains valid en case of vectorial variables (`NVector` constraint).
 
-Reified graphs and relation graphs are pretty similar but the first imply `n^2` boolean variables and propagators (that can be entailed), while relation graphs use `1` graph variable and `O(1)` propagators which however run in `O(n^2)` time.
-
 Relation graphs can be seen as a kind of reification but they require only 
 `1` graph variable and `O(1)` propagators running in `O(n^2)` time, whereas a reified approach would imply `n^2` boolean variables and propagators. Moreover, relation graphs treat the problem globally through graph theory's algorithms.
 
