@@ -11,7 +11,7 @@ The object `Solver` is the key component. It is built as following:
 
 [Variables](https://github.com/cprudhom/Galak/wiki/Variables), 
 [les vues](https://github.com/cprudhom/Galak/wiki/Les-vues), 
-[Constraints](https://github.com/cprudhom/Galak/wiki/Contraints), 
+[Constraints](https://github.com/cprudhom/Galak/wiki/Constraints), 
 [les branchements](https://github.com/cprudhom/Galak/wiki/Les-branchements), 
 [Propagation](https://github.com/cprudhom/Galak/wiki/Propagation) et 
 [la résolution](https://github.com/cprudhom/Galak/wiki/La-resolution)
