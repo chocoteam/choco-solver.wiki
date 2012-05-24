@@ -1,8 +1,9 @@
 Large Neighborhood Search (LNS) is a meta-heuristic which consists in iteratively fixing some variables (and relaxing others) and solving the associated subproblem. 
 
 # Distributed LNS
-## Decomposed LNS
-In some problems (e.g. the TSP) a solution can be split into disjoint subproblems. This enables to solve them simultaneously using the distributed framework `Abstract_Parallel_Master / Abstract_Parallel_Slave`: 
+
+### Decomposed LNS
+In some problems (e.g. the TSP) a solution can be split into disjoint subproblems (called slaves). This enables to solve them simultaneously using the distributed framework `Abstract_Parallel_Master / Abstract_Parallel_Slave`: 
 
 1) The master finds a solution, 
 
@@ -16,11 +17,21 @@ In some problems (e.g. the TSP) a solution can be split into disjoint subproblem
 
 6) Update the decomposition policy and go to step 3)
 
-## Not Decomposed LNS
+Notice that in such a configuration, slaves do not communicate each other
+
+### Not Decomposed LNS
 
 If distributed subproblems do not form a decomposition of the initial problem, i.e. slaves cannot be aggregated, then the previous framework can be used if step 5 is turned into:
 
 5) When all slaves did their job, the master gets the best solution and set it as the current best solution
+
+Moreover, slaves can now communicate their objective value :
+
+1) When a slave find a better solution, it tells the new objective value to the master 
+
+2) The master posts a cut to all slaves.
+
+WARNING : this has not been tested yet but should work in theory ^^
 
 # Sequential LNS
 
