@@ -65,20 +65,21 @@ A graph variable `GV=(G_E,G_K)` can be used to model a binary relation `R` betwe
 
 - Each arc `(x,y)` of `G_E` represents the potential application of `xRy`.
 
-- Each arc `(x,y)` not in `G_E` represents either `x(!R)y`, either nothing (depending of whether (!R) is defined or not, like reifications and half reifications).
+- Each arc `(x,y)` not in `G_E` represents either `x(!R)y`, either nothing (depending of whether `!R` is defined or not, like reifications and half reifications).
 
 - Each arc `(x,y)` of `G_K` implies the application of `xRy`.
 
-For instance the global constraint `NValue(Vars,NVal)` which ensures that variables in `Vars` take exactly `NVal` different values can be reformulated by: 
+For instance the global constraint `NValue(V,N)` which ensures that variables in `V` take exactly `N` different values can be reformulated by: 
 
-`GraphRelation relation = GraphRelationFactory.equivalence(intVars);` // the meaning of an arc is the equivalence relation
+`GraphRelation relation = GraphRelationFactory.equivalence(V);` // the meaning of an arc is the equivalence relation
 
-`UndirectedGraphVar GV = new UndirectedGraphVar(Vars.length);`
+`UndirectedGraphVar GV = new UndirectedGraphVar(V.length);`
 
-`Constraint nValues = GraphConstraintFactory.nCliques(GV,NVal,solver);`// the graph `GV`must contain `NVal`cliques (graph reformulation of nValue)
+`Constraint nValues = GraphConstraintFactory.nCliques(GV,N,solver);`// the graph `GV`must contain `N`cliques (graph reformulation of nValue)
 
-`nValues.addPropagator(PropagatorFactory.graphRelationChanneling(GV,Vars,R,solver);` // channeling between `Vars` and `GV`
+`nValues.addPropagator(PropagatorFactory.graphRelationChanneling(GV,V,R,solver);` // channeling between `V` and `GV`
 
+The main difference between reified graphs and relation graphs is that the first imply `n^2` boolean variables and propagators (that can be entailed), while relation graphs use one graph variable and one propagator which however runs in `O(n^2)` time.
 
 L'élégance de ce modèle est qu'il reste le même dans le cas de variables vectorielles (`NVector`)
 On voit peut voir cela comme une reformulation réifiée du problème (l'arc (x,y) est présent ssi x=y) mais à la différence d'une telle décomposition, ici le problème est traité de manière globale à l'aide d'algorithmes issus de la Théorie des Graphes.
