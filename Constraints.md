@@ -23,4 +23,4 @@ An alternative is to create one empty constraint to which we plug some propagato
 
 `solver.post(c);`
 
-In such a case the checker of the constraint is given by checking the entailment of each of its propagators. It can thus be slower if the checker is often called (which is not the case in general). The advantage of this framework is the economy of code (less constraints need to be implemented), the avoidance of useless redundancy when several constraints use the same propagators (for instance `IntegerChanneling` involve `AllDifferent` constraint), which leads to better performances and an easier maintenance.
+In such a case the checker of the constraint is given by checking the entailment of each of its propagators. It can thus be slower if the checker is often called (which is not the case in general). The advantage of this framework is the economy of code (less constraints need to be implemented), the avoidance of useless redundancy when several constraints use the same propagators (for instance `IntegerChanneling` constraint involves `AllDifferent` constraint), which leads to better performances and an easier maintenance.
