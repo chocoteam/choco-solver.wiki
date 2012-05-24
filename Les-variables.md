@@ -56,24 +56,29 @@ Pour créer une matrice de 5x6 variables booléennes :
 
 `BoolVar[] bs = VariableFactory.boolMatrix("bs", 5, 6, solver);`
 
-## Variables graphes
+## Graph variables
 
-### Graphe Relationnel (ou graphe de réification)
-On peut utiliser une variable graphe `G` pour modéliser des relations liant d'autres variables `v`. Pour cela il faut définir une Relation `R`:
+### Relation graph
+A graph variable `GV=(G_E,G_K)` can be used to model a binary relation `R` between a set of variables `V`. 
 
-- Chaque noeud `x` du graphe représente une variable `v_x`
+- Each node `x` represents the variable `V[x]`. If `x` is not in `G_E` then it is not concerned by the relation R.
 
-- Chaque arc `(x,y)` du graphe représente l'application de la relation `xRy`
+- Each arc `(x,y)` of `G_E` represents the potential application of `xRy`.
 
-- L'absence d'arc `(x,y)` peut représenter l'application de la négation de `xRy` ou rien du tout.
+- Each arc `(x,y)` not in `G_E` represents either `x(!R)y`, either nothing (depending of whether (!R) is defined or not, like reifications and half reifications).
 
-Par exemple la contrainte `NValue` qui assure que `NVal` valeurs sont présentes dans un tableau `intVars` de variables entières se reformule ainsi:
+- Each arc `(x,y)` of `G_K` implies the application of `xRy`.
 
-`GraphRelation relation = GraphRelationFactory.equivalence(intVars);` // la sémantique d'un arc est la relation d'équivalence
+For instance the global constraint `NValue(Vars,NVal)` which ensures that variables in `Vars` take exactly `NVal` different values can be reformulated by: 
 
-`GraphConstraint graphNValues = makeConstraint(intVars, relation, solver);`// création d'une contrainte de graphe assurant la relation d'équivalence
+`GraphRelation relation = GraphRelationFactory.equivalence(intVars);` // the meaning of an arc is the equivalence relation
 
-`graphNValues.addProperty(GraphProperty.K_CLIQUES, NVal);` // reformulation de `NValues` : le graphe contient `NVal` cliques
+`UndirectedGraphVar GV = new UndirectedGraphVar(Vars.length);`
+
+`Constraint nValues = GraphConstraintFactory.nCliques(GV,NVal,solver);`// the graph `GV`must contain `NVal`cliques (graph reformulation of nValue)
+
+`nValues.addPropagator(PropagatorFactory.graphRelationChanneling(GV,Vars,R,solver);` // channeling between `Vars` and `GV`
+
 
 L'élégance de ce modèle est qu'il reste le même dans le cas de variables vectorielles (`NVector`)
 On voit peut voir cela comme une reformulation réifiée du problème (l'arc (x,y) est présent ssi x=y) mais à la différence d'une telle décomposition, ici le problème est traité de manière globale à l'aide d'algorithmes issus de la Théorie des Graphes.
