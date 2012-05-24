@@ -47,12 +47,17 @@ Setting up a LNS is very easy in Galak. It basically consists in a few steps:
 
 The only difficult part is step 3 where you must answer some conception questions:
 
-- When should I trigger the LNS? 
+- When should I trigger the LNS? (Since the first solution? Or maybe I should try to improve it a little bit?)
 
-- When to reset the search?
+- When to reset the search? (Every time a new solution is found? Every 100 fails? When the tree search is closed?...)
 
-- How many and which variables should I fix? 
+- How many and which variables should I fix? (Random selection? Structural selection ? Cost based selection?...)
 
-- How should I update policy (if Adaptative LNS)?
+- How should I update policy? (VLNS: Should I decrease the amount of fixed variables during search? ALNS: Should I use some kind of pheromones to decide how I should fix variables?)
 
-The Abstract_LNS_Monitor starts when a solution has been found. Thus if the problem is not feasible, the model can prove it. Then, the LNS can start in order to converge fast to good solutions. When it gets trapped into a local optimum, it decreases the amount of fixed variables, until 0 which enables an optimality proof. This behavior is well suited when the objective bounds are far from the optimal value and when the cost based filtering is powerful => LNS enables to get good bounds quickly in order to prove optimality efficiently
+All those questions are problem/instance dependent and thus should be answered by the user.
+However, some default configuration will be provided.
+
+### Basic behavior
+
+The Abstract_LNS_Monitor starts at the soonest when a solution has been found. Thus if the problem is not feasible, the model can prove it. Then, the LNS can start in order to converge fast to good solutions. When it gets trapped into a local optimum, it can decrease the amount of fixed variables, until 0 which enables an optimality proof. This behavior is well suited when the initial objective bounds are far from the optimal value and when the cost based filtering is powerful => LNS enables to get good bounds quickly in order to prove optimality efficiently.
