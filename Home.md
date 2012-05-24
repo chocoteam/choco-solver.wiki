@@ -4,4 +4,4 @@ Bienvenue dans Galak! Welcome to Galak!
 
 [`en` Annotations for propagators](https://github.com/cprudhom/PropAnn/wiki)
 
-[`fr` Description du solveur](https://github.com/cprudhom/Galak/wiki/Description-du-solveur)
+[`en/fr` Solver description](https://github.com/cprudhom/Galak/wiki/Solver-description)
