@@ -123,7 +123,7 @@ The good thing is that such a model remains valid en case of vectorial variables
 Relation graphs can be seen as a kind of reification but they require only 
 `1` graph variable and `O(1)` propagators running in `O(n^2)` time, whereas a reified approach would imply `n^2` boolean variables and propagators. Moreover, relation graphs treat the problem globally through graph theory's algorithms.
 
-## Diagramme de séquence de modification d'une variable
+## Sequence diagram of a variable modification
 
 ![Cause -> Variable : modify
 loop for each recorder
