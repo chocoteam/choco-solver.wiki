@@ -1,7 +1,9 @@
-Galak est une refonte du solveur de contraintes Choco.
-Certains éléments y sont remaniés, alors que d'autres restent très proches de ce qu'ils pouvaient dans la version 2.1.3 de Choco.
+Galak is a reforging of the constraints solver CHOCO.
+Some elements are reworked while some others remain close to how they were in CHOCO v2.1.3.
+Galak offers a safer and more accurate management of the solver.
+It also includes some new features such as graph variables or search monitors.
 
-# Le solveur
+# The solver
 
 The object `Solver` is the key component. It is built as following: 
 
