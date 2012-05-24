@@ -41,18 +41,19 @@ Pour créer une matrice 5x6 de variables énumérées avec le même domaine :
 
 `IntVar[][] vs = VariableFactory.enumeratedMatrix("vs", 5, 6, new int[]{1,2,3,5,6,99}, solver);`
 
-### variables booléennes
-Les variables booléennes `BoolVar`, prennent leurs valeurs parmi [0,1]. 
+### Boolean variables
 
-Pour créer une variable booléenne :
+Boolean variables `BoolVar`, are a special kind of integer variables, taking their value in [0,1]. 
+
+To create a new boolean variable:
 
 `BoolVar b = VariableFactory.bool("b", solver);` 
 
-Pour créer un tableau de 5 variables booléennes :
+To create an array of 5 boolean variables:
 
 `BoolVar[] bs = VariableFactory.boolArray("bs", 5, solver);`
 
-Pour créer une matrice de 5x6 variables booléennes :
+To create a matrix of 5x6 boolean variables:
 
 `BoolVar[] bs = VariableFactory.boolMatrix("bs", 5, 6, solver);`
 
