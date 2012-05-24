@@ -1,5 +1,5 @@
 Constraints define restrictions over variables that must be respected in order to get a feasible solution.
-A `Constraint` defines its checker through the method `isSatisfied()` and contains several propagators that will perform filtering over variables' domains.
+A `Constraint` defines its checker through the method `isSatisfied()` and contains several [propagators](https://github.com/cprudhom/Galak/wiki/Les-propagateurs) that will perform filtering over variables' domains.
 
 For instance, if we want an integer variable `total` to be equal to the sum of values of variables in the set `vars`, we can use the sum constraint:
 
@@ -21,6 +21,3 @@ An alternative is to create one empty constraint to which we plug some propagato
 `c.addPropagator(PropagatorFactory.allDifferent(vars,c,solver);`
 
 In such a case the checker of the constraint is given by checking the entailment of each of its propagators. It can thus be slower if the checker is often called (which is not the case in general). The advantage of this framework is the economy of code (less constraints need to be implemented), the avoidance of useless redundancy when several constraints use the same propagators (for instance `IntegerChanneling` involve `AllDifferent` constraint), which leads to better performances and an easier maintenance.
-
-
-[Les propagateurs](https://github.com/cprudhom/Galak/wiki/Les-propagateurs)
