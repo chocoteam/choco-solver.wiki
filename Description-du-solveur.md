@@ -3,9 +3,7 @@ Certains éléments y sont remaniés, alors que d'autres restent très proches d
 
 # Le solveur
 
-L'objet `Solver` est l'élement charnière.
-
-On le construit de la manière suivante : 
+The object `Solver` is the key component. It is built as following: 
 
 `Solver solver = new Solver();` 
 
@@ -33,6 +31,9 @@ objectiveVariable is an `IntVar` representing an objective function while Resolu
 
 #### Restarts
 
-#### LNS
+The search is sometimes trapped into a subtree of the tree search because of a bad decision that has been performed too early in the tree search to be brought into question. 
+If so, the search can be improved by using restarts. Restarts can be triggered by a `SearchMonitor` or whenever a solution has been found with the command `solver.getSearchLoop().restartAfterEachSolution(true);`.
 
-[`en` Large Neighborhood Search](https://github.com/cprudhom/Galak/wiki/Large-Neighborhood-Search)
+#### Meta-heuristics
+
+Galak is well suited to use a [Large Neighborhood Search](https://github.com/cprudhom/Galak/wiki/Large-Neighborhood-Search). Which is a generic and powerful meta-heuristic.
