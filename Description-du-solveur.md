@@ -13,9 +13,19 @@ On le construit de la manière suivante :
 
 # Resolution policies
 
-Satisfaction
+### Satisfaction
+
+The solver try to find a feasible solution through the command `solver.findSolution()` which returns:
+* ESat.TRUE if a solution has been found.
+* ESat.FALSE if the problem has no solution.
+* ESat.UNDIFINED if the solver was neither able to find a solution, nor to prove unfeasibility, in the given amount of resource (time limit, fail limit...).
 
 Optimization
+
+The solver try to find an optimal solution through the command `solver.findSolution()` which returns:
+* ESat.TRUE if an optimal solution has been found and proved to be optimal.
+* ESat.FALSE if the problem has no solution.
+* ESat.UNDIFINED if the solver was neither able to find a solution, nor to prove unfeasibility/optimality, in the given amount of resource (time limit, fail limit...).
 
 Restarts
 
