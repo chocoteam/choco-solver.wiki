@@ -79,7 +79,7 @@ For instance the global constraint `NValue(V,N)` which ensures that variables in
 
 `nValues.addPropagator(PropagatorFactory.graphRelationChanneling(GV,V,R,solver);` // channeling between `V` and `GV`
 
-The main difference between reified graphs and relation graphs is that the first imply `n^2` boolean variables and propagators (that can be entailed), while relation graphs use one graph variable and one propagator which however runs in `O(n^2)` time.
+The main difference between reified graphs and relation graphs is that the first imply `n^2` boolean variables and propagators (that can be entailed), while relation graphs use `1` graph variable and `O(1)` propagators which however run in `O(n^2)` time.
 
 L'élégance de ce modèle est qu'il reste le même dans le cas de variables vectorielles (`NVector`)
 On voit peut voir cela comme une reformulation réifiée du problème (l'arc (x,y) est présent ssi x=y) mais à la différence d'une telle décomposition, ici le problème est traité de manière globale à l'aide d'algorithmes issus de la Théorie des Graphes.
