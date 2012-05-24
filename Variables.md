@@ -1,41 +1,50 @@
 # Variables
-A ce jour, il existe 2 types de variables, les variables entières et les variables graphes.
+Up to now, two Galak includes two types of variables: integer variables and graph variables.
+Set variables should be easily developed from graph variables.
+Real variables are not present currently and should not be included. Instead, a bridge between Galak and IBEX (solver over continuous domains) is planned.
 
-## Variables entières
+## Integer variables
 
-Les variables entières sont déclinées sous 3 formes: bornées, énumérées et booléennes.
+Integer variables exist in 3 different forms: bounded, enumerated or boolean.
 
-### variables bornées
-Les variables entières à domaine borné, ou variable bornée, prennent leurs valeurs parmi [a,b], où a et b sont des entiers, a < b (le cas où a = b est traité dans les vues). 
+### Bounded variables
+Bounded (integer) variables take their value in [a,b] where a and b are integers such that a < b (the case where a = b is handled through views). Those variables are pretty light in memory (the domain requires two integers) but cannot represent holes in the domain.
 
-Pour créer une variable bornée, il faut faire appel à la factory 'VariableFactory' :
+To create a bounded variable, the `VariableFactory` should be used:
 
-`IntVar v = VariableFactory.bounded("b", 1, 12, solver);` 
+`IntVar v = VariableFactory.bounded("v", 1, 12, solver);` 
 
-Pour créer un tableau de 5 variables bornées de domaine [-2,8] :
+To create an array of 5 bounded variables of initial domain [-2,8]:
 
 `IntVar[] vs = VariableFactory.boundedArray("vs", 5, -2, 8, solver);`
 
-Pour créer une matrice 5x6 de variables bornées de domaine [0,5] :
+To create a matrix of 5x6 bounded variables of initial domain [0,5] :
 
 `IntVar[][] vs = VariableFactory.boundedMatrix("vs", 5, 6, 0, 5, solver);`
 
-### variables énumérées
-Les variables entières à domaine énuméré, ou variable énumérée, prennent leurs valeurs parmi [a,b], où a et b sont des entiers, a < b (le cas où a = b est traité dans les vues) ou dans un tableau de valeurs ordonnées {a,b,c,..,z}, où a < b < c ... < z.  
+### Enumerated variabes
+Integer variables with enumerated domains, or enumerated variables, take their value in [a,b] where a and b are integers such that a < b (the case where a = b is handled through views) 
+or in an array of ordered values {a,b,c,..,z}, where a < b < c ... < z.
+Enumerated variables provide more information than bounded variables but are heavier in memory (usually the domain requires a bitset).
 
-Pour créer une variable énumérée, il faut faire appel à la factory 'VariableFactory' :
 
-`IntVar v = VariableFactory.enumerated("b", 1, 12, solver);` 
+To create an enumerated variable, the 'VariableFactory' should be used:
 
-`IntVar v = VariableFactory.enumerated("b", new int[]{1,7,8}, solver);` 
+`IntVar v = VariableFactory.enumerated("v", 1, 12, solver);` 
 
-Pour créer un tableau de 5 variables énumérées avec le même domaine :
+which is equivalent to `IntVar v = VariableFactory.enumerated("v", new int[]{1,2,3,4,5,6,7,8,9,10,11,12}, solver);` 
+
+To create a variable with holes in its initial domain:
+
+`IntVar v = VariableFactory.enumerated("v", new int[]{1,7,8}, solver);` 
+
+To create an array of 5 enumerated variables with same domains:
 
 `IntVar[] vs = VariableFactory.enumeratedArray("vs", 5, -2, 8, solver);`
 
 `IntVar[] vs = VariableFactory.enumeratedArray("vs", 5, new int[]{-10, 0, 10}, solver);`
 
-Pour créer une matrice 5x6 de variables énumérées avec le même domaine :
+To create a matrix of 5x6 enumerated variables with same domains:
 
 `IntVar[][] vs = VariableFactory.enumeratedMatrix("vs", 5, 6, 0, 5, solver);`
 
