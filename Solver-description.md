@@ -15,7 +15,7 @@ The object `Solver` is the key component. It is built as following:
 
 [Constraints](https://github.com/cprudhom/Galak/wiki/Constraints) 
 
-[Branchings](https://github.com/cprudhom/Galak/wiki/Les-branchements)
+[Branchings](https://github.com/cprudhom/Galak/wiki/Branchings)
 
 [Propagation](https://github.com/cprudhom/Galak/wiki/Propagation) 
 
