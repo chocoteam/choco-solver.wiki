@@ -1,5 +1,5 @@
 Constraints define restrictions over variables that must be respected in order to get a feasible solution.
-A `Constraint` defines its checker through the method `isSatisfied()` and contains several [propagators](https://github.com/cprudhom/Galak/wiki/Les-propagateurs) that will perform filtering over variables' domains.
+A `Constraint` defines its checker through the method `isSatisfied()` and contains several [propagators](https://github.com/cprudhom/Galak/wiki/Propagators) that will perform filtering over variables' domains.
 
 For instance, if we want an integer variable `total` to be equal to the sum of values of variables in the set `vars`, we can use the sum constraint:
 
