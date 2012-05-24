@@ -58,6 +58,35 @@ Pour créer une matrice de 5x6 variables booléennes :
 
 ## Graph variables
 
+A graph variable `GV` is a kind of set variable designed to model graphs.
+It is defined by two graphs: 
+
+* the envelope `G_E` contains nodes/arcs that potentially figure in at least one solution
+
+* The kernel `G_K` contains nodes/arcs that figure in every solutions. 
+
+Initially `G_K` is empty while `G_E` is set to an initial domain. Then, decisions and filtering algorithms will remove nodes/arcs from `G_E` and add some others to `G_K`.
+A graph variable `GV=(G_E,G_K)` is instantiated iff `G_E = G_K`.
+
+We distinguish two kind of graphs, `DirectedGraphVar`and `UndirectedGraphVar`. Then for each kind, several data structures are available and can be found in enum `GraphType`. For instance `MATRIX` involves a bitset representation while `LINKED_LIST` involves linked lists and is much more appropriate for sparse graphs.
+
+### Reification graph
+A graph variable `GV=(G_E,G_K)` can be used to model a matrix `B`of boolean variables. 
+
+- Each arc `(x,y)` corresponds to the boolean variable `B[x][y]`.
+
+* `(x,y) not in G_E => B[x][y] is false`
+
+* `(x,y) in G_K => B[x][y] is true`
+
+This channeling is very easy to set:
+
+`UndirectedGraphVar GV = new UndirectedGraphVar(B.length);`
+
+`Constraint c = ConstraintFactory.makeConstraint(solver);`// create an empty default constraint 
+
+`c.addPropagator(PropagatorFactory.graphBooleanChanneling(GV,B,solver);` // channeling between `B` and `GV`
+
 ### Relation graph
 A graph variable `GV=(G_E,G_K)` can be used to model a binary relation `R` between a set of variables `V`. 
 
@@ -75,14 +104,16 @@ For instance the global constraint `NValue(V,N)` which ensures that variables in
 
 `UndirectedGraphVar GV = new UndirectedGraphVar(V.length);`
 
-`Constraint nValues = GraphConstraintFactory.nCliques(GV,N,solver);`// the graph `GV`must contain `N`cliques (graph reformulation of nValue)
+`Constraint nValues = GraphConstraintFactory.nCliques(GV,N,solver);`// the graph `GV`must contain `N`cliques 
 
 `nValues.addPropagator(PropagatorFactory.graphRelationChanneling(GV,V,R,solver);` // channeling between `V` and `GV`
 
-The main difference between reified graphs and relation graphs is that the first imply `n^2` boolean variables and propagators (that can be entailed), while relation graphs use `1` graph variable and `O(1)` propagators which however run in `O(n^2)` time.
+The good thing is that such a model remains valid en case of vectorial variables (`NVector` constraint).
 
-L'élégance de ce modèle est qu'il reste le même dans le cas de variables vectorielles (`NVector`)
-On voit peut voir cela comme une reformulation réifiée du problème (l'arc (x,y) est présent ssi x=y) mais à la différence d'une telle décomposition, ici le problème est traité de manière globale à l'aide d'algorithmes issus de la Théorie des Graphes.
+Reified graphs and relation graphs are pretty similar but the first imply `n^2` boolean variables and propagators (that can be entailed), while relation graphs use `1` graph variable and `O(1)` propagators which however run in `O(n^2)` time.
+
+Relation graphs can be seen as a kind of reification but they require only 
+`1` graph variable and `O(1)` propagators running in `O(n^2)` time, whereas a reified approach would imply `n^2` boolean variables and propagators. Moreover, relation graphs treat the problem globally through graph theory's algorithms.
 
 ## Diagramme de séquence de modification d'une variable
 
