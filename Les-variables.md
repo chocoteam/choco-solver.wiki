@@ -43,7 +43,7 @@ Pour créer une matrice 5x6 de variables énumérées avec le même domaine :
 
 ### Boolean variables
 
-Boolean variables `BoolVar`, are a special kind of integer variables, taking their value in [0,1]. 
+Boolean variables, `BoolVar`, take their value in [0,1]. 
 
 To create a new boolean variable:
 
