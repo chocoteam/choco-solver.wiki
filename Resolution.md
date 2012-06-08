@@ -20,31 +20,25 @@ The solver supports three main optimization strategies: bottom-up, top-down and 
 
 For minimization:
 
-top-down (default)
+top-down (default) 
 `solver.set(mainStrat);`
 
-bottom-up
-
+bottom-up 
 `solver.set(new StaticStrategiesSequencer(new BottomUp_Minimization(totalCost),mainStrat));`
 
-dichotomic
-
+dichotomic 
 `solver.set(new StaticStrategiesSequencer(new 
 Dichotomic_Minimization(totalCost,solver),mainStrat));`
-`
 
 For maximization (not tested yet):
 
 bottom-up (default)
-
 `solver.set(mainStrat);`
 
 top-down
-
 `solver.set(new StaticStrategiesSequencer(new TopDown_Maximization(totalCost),mainStrat));`
 
 dichotomic
-
 `solver.set(new StaticStrategiesSequencer(new Dichotomic_Maximization(totalCost,solver),mainStrat));`
 
 Notice that dichotomic branchings wait a first solution before branching on the objective variable and involve to restart on each solution
