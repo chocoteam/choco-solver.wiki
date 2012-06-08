@@ -19,8 +19,8 @@ objectiveVariable is an `IntVar` representing an objective function while Resolu
 The solver supports three main optimization strategies: bottom-up, top-down and dichotomic approaches
 
 For minimization:
-`
-	// top-down (default)
+
+`// top-down (default)
 
 	solver.set(mainStrat);break;
 
