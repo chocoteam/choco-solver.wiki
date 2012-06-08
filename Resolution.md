@@ -20,42 +20,34 @@ The solver supports three main optimization strategies: bottom-up, top-down and 
 
 For minimization:
 
-`// top-down (default)
+top-down (default)
+`solver.set(mainStrat);`
 
-	solver.set(mainStrat);break;
+bottom-up
 
-	// bottom-up
+`solver.set(new StaticStrategiesSequencer(new BottomUp_Minimization(totalCost),mainStrat));`
 
-	solver.set(new StaticStrategiesSequencer(new BottomUp_Minimization(totalCost),mainStrat));break;
+dichotomic
 
-	// dichotomic
-
-	solver.set(new StaticStrategiesSequencer(new 
-Dichotomic_Minimization(totalCost,solver),mainStrat));break;
-
-	default: throw new UnsupportedOperationException();
+`solver.set(new StaticStrategiesSequencer(new 
+Dichotomic_Minimization(totalCost,solver),mainStrat));`
 `
 
 For maximization (not tested yet):
-`switch (main_search){
 
-	// bottom-up (default)
+bottom-up (default)
 
-	case 0: solver.set(mainStrat);break;
+`solver.set(mainStrat);`
 
-	// top-down
+top-down
 
-	case 1: solver.set(new StaticStrategiesSequencer(new TopDown_Maximization(totalCost),mainStrat));break;
+`solver.set(new StaticStrategiesSequencer(new TopDown_Maximization(totalCost),mainStrat));`
 
-	// dichotomic
+dichotomic
 
-	case 2: solver.set(new StaticStrategiesSequencer(new Dichotomic_Maximization(totalCost,solver),mainStrat));break;
+`solver.set(new StaticStrategiesSequencer(new Dichotomic_Maximization(totalCost,solver),mainStrat));`
 
-	default: throw new UnsupportedOperationException();
-
-}`
-
-Notice that dichotomic branchings involve to restart on each solution
+Notice that dichotomic branchings wait a first solution before branching on the objective variable and involve to restart on each solution
 
 ### Tuning the search
 
