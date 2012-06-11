@@ -16,7 +16,7 @@ The solver try to find an optimal solution through the command `solver.findOptim
 
 objectiveVariable is an `IntVar` representing an objective function while ResolutionPolicy is either `MINIMIZE`, either `MAXIMIZE`.
 
-The solver supports three main optimization strategies: bottom-up, top-down and dichotomic approaches
+The solver supports three main optimization strategies: bottom-up, top-down and dichotomic approaches. Let `mainStrat` be the branching heuristic involving decision variables.
 
 #### Minimization modes
 
