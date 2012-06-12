@@ -4,6 +4,7 @@ This page will describe how to prepare your environment and use Galak to solve M
 **First**, download and install [G12 MiniZinc distribution version 1.5.1](http://www.g12.csse.unimelb.edu.au/minizinc/download.html).
 
 **Then**, you need to compile the sources of Galak using Maven:
+
 `$>mvn clean compile install -DskipTests`
 
 Be sure it produces a JAR file : ./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar
