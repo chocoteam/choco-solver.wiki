@@ -9,11 +9,19 @@ This page will describe how to prepare your environment and use Galak to solve M
 Be sure it produces a JAR file : ./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar
 
 **A** Python script is available in ./src/shell/mzn2choco.py to parse and solve minizinc problems:
-`python2.6 mzn2choco.py -f alien.mzn`
+`python2.6 mzn2choco.py -f model.mzn -d data.dzn`
+
+it also solve flatzinc files:
+`python2.6 mzn2choco.py -f model.fzn`
 
 **Otherwise**, one can parse and solve using the following commands.
+
 First parse from MiniZinc to FlatZinc using Galak librairies:
-`mzn2fzn --stdlib-dir ./parser/src/lib/minizinc/ -G std alien.mzn`
-it produces a .fzn file, here alien.fzn.
+
+`mzn2fzn --stdlib-dir ./parser/src/lib/minizinc/ -G std model.mzn -d data.dzn`
+
+it produces a .fzn file.
+
 Then, solve the FlatZinc problem using Galak:
-`java -cp .:./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar -Dlogback.configurationFile=./src/shell/config.xml parser.flatzinc.ParseAndSolve -f alien.fzn`
+
+`java -cp .:./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar -Dlogback.configurationFile=./src/shell/config.xml parser.flatzinc.ParseAndSolve -f model.fzn`
