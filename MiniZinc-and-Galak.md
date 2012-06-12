@@ -11,7 +11,7 @@ Be sure it produces a JAR file : ./parser/target/parser-rocs-1.0-SNAPSHOT-with-d
 **A** Python script is available in ./src/shell/mzn2choco.py to parse and solve minizinc problems:
 `python2.6 mzn2choco.py -f alien.mzn`
 
-**Otherwise**, it can parse and solve using the following commands.
+**Otherwise**, one can parse and solve using the following commands.
 First parse from MiniZinc to FlatZinc using Galak librairies:
 `mzn2fzn --stdlib-dir ./parser/src/lib/minizinc/ -G std alien.mzn`
 it produces a .fzn file, here alien.fzn.
