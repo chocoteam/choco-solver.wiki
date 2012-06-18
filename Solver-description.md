@@ -9,14 +9,14 @@ The object `Solver` is the key component. It is built as following:
 
 `Solver solver = new Solver();` 
 
-[Variables](https://github.com/cprudhom/Galak/wiki/Variables)
+[Variables](https://github.com/chocoteam/Galak/wiki/Variables)
 
-[Views](https://github.com/cprudhom/Galak/wiki/Views)
+[Views](https://github.com/chocoteam/Galak/wiki/Views)
 
-[Constraints](https://github.com/cprudhom/Galak/wiki/Constraints) 
+[Constraints](https://github.com/chocoteam/Galak/wiki/Constraints) 
 
-[Branchings](https://github.com/cprudhom/Galak/wiki/Branchings)
+[Branchings](https://github.com/chocoteam/Galak/wiki/Branchings)
 
-[Propagation](https://github.com/cprudhom/Galak/wiki/Propagation) 
+[Propagation](https://github.com/chocoteam/Galak/wiki/Propagation) 
 
-[Resolution](https://github.com/cprudhom/Galak/wiki/Resolution)
+[Resolution](https://github.com/chocoteam/Galak/wiki/Resolution)
