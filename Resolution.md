@@ -52,4 +52,4 @@ If so, the search can be improved by using restarts. Restarts can be triggered b
 
 #### Meta-heuristics
 
-Galak is well suited to use a [Large Neighborhood Search](https://github.com/cprudhom/Galak/wiki/Large-Neighborhood-Search). Which is a generic and powerful meta-heuristic.
+Galak is well suited to use a [Large Neighborhood Search](https://github.com/chocoteam/Galak/wiki/Large-Neighborhood-Search). Which is a generic and powerful meta-heuristic.
