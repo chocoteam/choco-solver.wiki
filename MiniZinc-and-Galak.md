@@ -11,7 +11,8 @@ Be sure it produces a JAR file : ./parser/target/parser-rocs-1.0-SNAPSHOT-with-d
 
 ==== NEW ====
 **Run** the following command:
-`minizinc -v -G galak ./model.mzn -d data.dzn -f "java -cp .:./src/parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar -Dlogback.configurationFile=./src/shell/config.xml parser.flatzinc.ParseAndSolve -tl 1000 -f "
+
+`minizinc -v -G galak ./model.mzn -d data.dzn -f "java -cp .:./src/parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar -Dlogback.configurationFile=./src/shell/config.xml parser.flatzinc.ParseAndSolve -tl 1000 -f "`
 
 === OLD ====
 **A** Python script is available in ./src/shell/mzn2choco.py to parse and solve minizinc problems:
