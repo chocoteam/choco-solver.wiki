@@ -30,16 +30,15 @@ With data:
 
 `minizinc -v -G galak ./black-hole.mzn ./9.dzn`
 
-## Solve a problem without data 
-**Run** the following command:
+## Solve a problem 
+
+**Without data**, run the following command:
 
 `minizinc -v -G galak ./alpha.mzn -f /path/to/fzn/fzn_choco --fzn-flags "-c /path/to/fzn/ --time-limit 1000"`
 
 where `/path/to/fzn` is the **absolute** path to the fzn directory in galak distro (`./parser/src/fzn/`); the time limit is in ms.
 
-## Solve a problem with data 
-**Run** the following command:
-
+**With data**:
 `minizinc -v -G galak ./black-hole.mzn ./9.dzn -f /path/to/fzn/fzn_choco --fzn-flags "-c /path/to/fzn/ --time-limit 9000"`
 
 ## Run benchmarks
