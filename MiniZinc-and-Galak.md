@@ -21,7 +21,7 @@ PS: a `$>chmod 755 fzn_choco` can be required to run it.
 
 PPS: you can set the $CHOCO_PATH to the correct path to avoid using `-c <dir>` option.
 
-## Solve the Alpha problem 
+## Solve a problem without data 
 **Run** the following command:
 
 `minizinc -v -G galak ./alpha.mzn -f /path/to/fzn_choco --fzn-flags "-c /path/to/ --time-limit 1000"`
