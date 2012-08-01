@@ -21,6 +21,15 @@ PS: a `$>chmod 755 fzn_choco` can be required to run it.
 
 PPS: you can set the $CHOCO_PATH to the correct path to avoid using `-c <dir>` option.
 
+## Flatzinc a minizinc file using galak:
+**Run** the following command:
+
+`mzn2fzn -v -G galak ./alpha.mzn`
+
+With data:
+
+`minizinc -v -G galak ./black-hole.mzn ./9.dzn`
+
 ## Solve a problem without data 
 **Run** the following command:
 
