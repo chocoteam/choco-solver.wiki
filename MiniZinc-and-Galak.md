@@ -24,19 +24,19 @@ PPS: you can set the $CHOCO_PATH to the correct path to avoid using `-c <dir>` o
 ## Solve a problem without data 
 **Run** the following command:
 
-`minizinc -v -G galak ./alpha.mzn -f /path/to/fzn_choco --fzn-flags "-c /path/to/ --time-limit 1000"`
+`minizinc -v -G galak ./alpha.mzn -f /path/to/fzn/fzn_choco --fzn-flags "-c /path/to/fzn/ --time-limit 1000"`
 
-where `/path/to/` is the **absolute** path to the fzn directory in galak distro (`./parser/src/fzn/`); the time limit is in ms.
+where `/path/to/fzn` is the **absolute** path to the fzn directory in galak distro (`./parser/src/fzn/`); the time limit is in ms.
 
 ## Solve a problem with data 
 **Run** the following command:
 
-`minizinc -v -G galak ./black-hole.mzn ./9.dzn -f /Users/cprudhom/Sources/Galak/parser/src/fzn/fzn_choco --fzn-flags "-c /Users/cprudhom/Sources/Galak/parser/src/fzn/ --time-limit 9000"`
+`minizinc -v -G galak ./black-hole.mzn ./9.dzn -f /path/to/fzn/fzn_choco --fzn-flags "-c /path/to/fzn/ --time-limit 9000"`
 
 ## Run benchmarks
 **One** can solve an entire directory of minizinc models.
 Go to `/usr/local/minizinc-1.5.1/benchmarks`:
 
-`./runbenchmarks --mzn2fzn-flags "-G galak" -f /Users/cprudhom/Sources/Galak/parser/src/fzn/fzn_choco --fzn-flags "-c /Users/cprudhom/Sources/Galak/parser/src/fzn/ --time-limit 900000" --check-soln ./black-hole/`
+`./runbenchmarks --mzn2fzn-flags "-G galak" -f /path/to/fzn/fzn_choco --fzn-flags "-c /path/to/fzn/ --time-limit 900000" --check-soln ./black-hole/`
 
 PS: a `$>chmod 755 runbenchmark` can be required to run it.
