@@ -13,7 +13,7 @@ Be sure it produces a JAR file : ./parser/target/parser-rocs-1.0-SNAPSHOT-with-d
 
 and make a link to the constraint definitions:
 
-`$>ln -s ./parser/src/lib/minizinc/galak/ /usr/local/minizinc-1.5.1/lib/minizinc/`
+`$>ln -s ./parser/src/lib/minizinc/galak/ /usr/local/minizinc-1.5.1/lib/minizinc/galak`
 
 **Now** you should be ready to solve Minizinc and Flatzinc instances.
 
