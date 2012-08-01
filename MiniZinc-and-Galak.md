@@ -1,34 +1,42 @@
 The package also embedded a FlatZinc parser and constraint descriptions for MiniZinc.
 This page will describe how to prepare your environment and use Galak to solve MiniZinc problems.
 
-**First**, download and install [G12 MiniZinc distribution version 1.5.1](http://www.g12.csse.unimelb.edu.au/minizinc/download.html).
+**First**, download and install [G12 MiniZinc distribution version 1.5.1](http://www.g12.csse.unimelb.edu.au/minizinc/download.html) into `/usr/local/minizinc-1.5.1/`.
 
 **Then**, you need to compile the sources of Galak using Maven:
 
 `$>mvn clean compile install -DskipTests`
 
-Be sure it produces a JAR file : ./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar
+Be sure it produces a JAR file : ./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar, then copy it into the fzn directory: 
 
-## NEW 
+`$>cp ./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar ./parser/src/fzn/choco.jar`
+
+and make a link to the constraint definitions:
+
+`$>ln -s ./parser/src/lib/minizinc/galak/ /usr/local/minizinc-1.5.1/lib/minizinc/`
+
+**Now** you should be ready to solve Minizinc and Flatzinc instances.
+
+PS: a `$>chmod 755 fzn_choco` can be required to run it.
+
+PPS: you can set the $CHOCO_PATH to the correct path to avoid using `-c <dir>` option.
+
+## Solve the Alpha problem 
 **Run** the following command:
 
-`minizinc -v -G galak ./model.mzn -d data.dzn -f "java -cp .:./src/parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar -Dlogback.configurationFile=./src/shell/config.xml parser.flatzinc.ParseAndSolve -tl 1000 -f "`
+`minizinc -v -G galak ./alpha.mzn -f /path/to/fzn_choco --fzn-flags "-c /path/to/ --time-limit 1000"`
 
-## OLD
-**A** Python script is available in ./src/shell/mzn2choco.py to parse and solve minizinc problems:
-`python2.6 mzn2choco.py -f model.mzn -d data.dzn`
+where `/path/to/` is the **absolute** path to the fzn directory in galak distro (`./parser/src/fzn/`); the time limit is in ms.
 
-it also solve flatzinc files:
-`python2.6 mzn2choco.py -f model.fzn`
+## Solve a problem with data 
+**Run** the following command:
 
-**Otherwise**, one can parse and solve using the following commands.
+`minizinc -v -G galak ./black-hole.mzn ./9.dzn -f /Users/cprudhom/Sources/Galak/parser/src/fzn/fzn_choco --fzn-flags "-c /Users/cprudhom/Sources/Galak/parser/src/fzn/ --time-limit 9000"`
 
-First parse from MiniZinc to FlatZinc using Galak librairies:
+## Run benchmarks
+**One** can solve an entire directory of minizinc models.
+Go to `/usr/local/minizinc-1.5.1/benchmarks`:
 
-`mzn2fzn --stdlib-dir ./parser/src/lib/minizinc/ -G std model.mzn -d data.dzn`
+`./runbenchmarks --mzn2fzn-flags "-G galak" -f /Users/cprudhom/Sources/Galak/parser/src/fzn/fzn_choco --fzn-flags "-c /Users/cprudhom/Sources/Galak/parser/src/fzn/ --time-limit 900000" --check-soln ./black-hole/`
 
-it produces a .fzn file.
-
-Then, solve the FlatZinc problem using Galak:
-
-`java -cp .:./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar -Dlogback.configurationFile=./src/shell/config.xml parser.flatzinc.ParseAndSolve -f model.fzn`
+PS: a `$>chmod 755 runbenchmark` can be required to run it.
