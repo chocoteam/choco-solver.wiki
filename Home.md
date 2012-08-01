@@ -5,3 +5,5 @@ Bienvenue dans Galak! Welcome to Galak!
 [`en` Annotations for propagators](https://github.com/chocoteam/PropAnn/wiki)
 
 [`en` Solver description](https://github.com/chocoteam/Galak/wiki/Solver-description)
+
+[`en`MiniZinc and Galak](https://github.com/chocoteam/Galak/wiki/MiniZinc-and-Galak)
