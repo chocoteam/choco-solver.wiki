@@ -9,11 +9,11 @@ This page will describe how to prepare your environment and use Galak to solve M
 
 Be sure it produces a JAR file : ./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar, then copy it into the fzn directory: 
 
-`$>cp ./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar ./parser/src/fzn/choco.jar`
+`$>cp ./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar ./parser/src/fzn/galak.jar`
 
 and make a link to the constraint definitions:
 
-`$>ln -s ./parser/src/lib/minizinc/galak/ /usr/local/minizinc-1.5.1/lib/minizinc/galak`
+`$>ln -s ./parser/src/fzn/lib /usr/local/minizinc-1.5.1/lib/minizinc/galak`
 
 **Now** you should be ready to solve Minizinc and Flatzinc instances.
 
