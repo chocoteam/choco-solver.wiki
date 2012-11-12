@@ -78,3 +78,5 @@ There are two of them : _coarse_ filtering, and _accurate_ filtering.
 ## Deactivate a propagator
 
 ## advising a propagator
+
+## Cause of filtering
