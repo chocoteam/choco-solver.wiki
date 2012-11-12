@@ -8,8 +8,6 @@ The following services are required:
 
 A service is optional, advising the propagator of domain modifications.
 
-The [PropNotEqualX_Y](https://github.com/chocoteam/Galak/blob/develop/solver/src/main/java/solver/constraints/propagators/binary/PropNotEqualX_Y.java) is taken as a running example.
-
 # Entailment
 
 This method is required for both satisfaction checking and reification.
@@ -70,6 +68,10 @@ where vIdx is the index of the variable within the propagator.
 More complex code can be executed, enabling dynamic events set. 
 
 # Implementing filtering algorithm
+
+The aim of a propagator is to remove values from variable domain.
+This is done calling `propagate(...)` methods.
+There are two of them : _coarse_ filtering, and _accurate_ filtering.  
 
 ## Removed values
 
