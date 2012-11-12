@@ -15,10 +15,15 @@ The [PropNotEqualX_Y](https://github.com/chocoteam/Galak/blob/develop/solver/src
 This method is required for both satisfaction checking and reification.
 It checks the current domains and returns an [ESat](https://github.com/chocoteam/Galak/blob/develop/solver/src/main/java/choco/kernel/ESat.java) object.
 * TRUE : Current domain variable enables to say that the propagator is satisfied (even if all variables are not instantiated) 
+
 > X!=Y, and X={1,2}, Y={3,4}.  
+
 * FALSE : Current domain variable enables to say that the propagator is satisfied not satisfied.
+
 > X==Y, and X={1,2}, Y={3,4}.  
+
 * UNDEFINED : Nothing can be deduce from the current domain state.
+
 > X!=Y, and X={1,2}, Y={2,3}.      
 
 At least, a propagator must answer TRUE or FALSE when completely instantiated.
@@ -36,7 +41,7 @@ Example of code for [PropNotEqualX_Y](https://github.com/chocoteam/Galak/blob/de
 ## Reification
 When a propagator is linked to a boolean with a reified propagator, some filtering rules can be applied depending on its entailment. 
 For instance, when one posts:
-> b1 <-> X!=Y
+> b1 <=> X!=Y
 
 If the current domains are X={1,2}, Y={3,4}, the boolean b1 can be set to true.
 
