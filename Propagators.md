@@ -61,9 +61,13 @@ The priority must be carefully chosen, it serves as positioning the propagator a
 A propagator reacts on event occurring on its variable.
 One must define the set of depending events, that is, the type of event the propagator can filter on.
 For instance, [PropNotEqualX_Y](https://github.com/chocoteam/Galak/blob/develop/solver/src/main/java/solver/constraints/propagators/binary/PropNotEqualX_Y.java) reacts on instantiation :
+
     public int getPropagationConditions(int vIdx) {
         return EventType.INSTANTIATE.mask;
     } 
+where vIdx is the index of the variable within the propagator. 
+
+More complex code can be executed, enabling dynamic events set. 
 
 # Implementing filtering algorithm
 
