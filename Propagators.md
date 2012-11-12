@@ -16,7 +16,7 @@ It checks the current domains and returns an [ESat](https://github.com/chocoteam
 
 > X!=Y, and X={1,2}, Y={3,4}.  
 
-* FALSE : Current domain variable enables to say that the propagator is satisfied not satisfied.
+* FALSE : Current domain variable enables to say that the propagator is not satisfied.
 
 > X==Y, and X={1,2}, Y={3,4}.  
 
