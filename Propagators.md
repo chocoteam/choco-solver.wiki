@@ -79,13 +79,49 @@ Most of the time, `FULL_PROPAGATION` covers `CUSTOM_PROPAGATION`, that is, on a 
 
 **Important**: No data structure shoudl be created during the awaking call. 
 
-* `propagate(int vidx, int evtmask)`: this enables to execute filtering algorithm on a variable domain modification. The variable `vidx` has been modified, the maks of the event received (`evtmask`) allows to finely react to the modification. 
-[list of available event type](https://github.com/chocoteam/Galak/blob/develop/solver/src/main/java/solver/variables/EventType.java)  
+* `propagate(int vidx, int evtmask)`: this enables to execute filtering algorithm on a variable domain modification. The variable `vidx` has been modified, the maks of the event received (`evtmask`) allows to finely react to the modification. [list of available event type](https://github.com/chocoteam/Galak/blob/develop/solver/src/main/java/solver/variables/EventType.java).
+One can also call `propagate(int mask)` indirectly by calling `forcePropagate(int evtmask)`.
+This delay the call of `propagate(int mask)` to the last pending event of the propagator. 
 
 ## Removed values
+If necessary, a propagator can reach values removed from variables (one or more).
+This is done by declaring DeltaMonitor.
+For instance, to observe removed values from integer variables:
+
+    protected final IIntDeltaMonitor[] idms;
+    
+    // in the constructor
+    this.idms = new IIntDeltaMonitor[this.vars.length];
+    for (int i = 0; i < this.vars.length; i++) {
+        idms[i] = this.vars[i].monitorDelta(this);
+    } 
+Obviously, the propagation condition should be include remove mask.
+    // ... in the propagate(int vidx, int evtmask)
+   idms[varIdx].freeze();
+   idms[varIdx].forEach(remProc.set(varIdx), EventType.REMOVE);
+   idms[varIdx].unfreeze();
+
+The delta monitor defines a method `forEach(IntProcedure proc, EventType eventType)` that take an `IntProcedure` and the mask received as parameters; it applies the `IntProcedure` on every removed values.
+The methods `freeze()` and `unfreeze()` are required to avoid iterating on previously treated values.
 
 ## Deactivate a propagator
+On a branch, one can passivate a propagator. It will no react on event anymore. 
+This is useful when a propagator is entailed, and do not require to react on variable modification anymore.
+This is done calling `setPassive()`.
+When setting passive, a propagator can not be reactivated manually, this is done by the solver automatically.
 
 ## advising a propagator
+Advising a propagator is also possible (and optional) using `advise(int vidx, int evtmask)`.
+This enables taking into account variable modification and decide wether or not the propagator should be scheduled. 
+It comes with two restrictions:
+* a call to super methode is mandatory,
+* filtering is forbidden.
+A good example of use is to update internal structure and decide wether or not the propagator should be scheduled (because it can filter values). 
 
 ## Cause of filtering
+Domain modification methods require a paramater `Cause cause` that should be set to `aCause`.
+`aCause` is a internal variable of propagator and should not be modified.
+
+# Method calls
+On a domain modification, iteration over active propagators is done.
+//todo
