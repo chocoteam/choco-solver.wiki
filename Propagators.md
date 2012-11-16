@@ -63,15 +63,24 @@ For instance, [PropNotEqualX_Y](https://github.com/chocoteam/Galak/blob/develop/
     public int getPropagationConditions(int vIdx) {
         return EventType.INSTANTIATE.mask;
     } 
-where vIdx is the index of the variable within the propagator. 
+where `vIdx` is the index of the variable within the propagator. 
 
 More complex code can be executed, enabling dynamic events set. 
 
 # Implementing filtering algorithm
 
 The aim of a propagator is to remove values from variable domain.
-This is done calling `propagate(...)` methods.
-There are two of them : _coarse_ filtering, and _accurate_ filtering.  
+This is achieved calling `propagate(int mask)` and `propagate(int vidx, int evtmask)` methods.
+This methods are called directly by the user but are scheduled by the propagation engine.
+
+* `propagate(int mask)`: Trigger a global filtering algorithm (on all variables). `mask` can take two values: `FULL_PROPAGATION` and `CUSTOM_PROPAGATION`. Thus, its objective is twofold. First (`FULL_PROPAGATION`), it is called on the initial propagation of the propagator, that is, when the propagator is activated within the solver. On the initial propagation, variables associated to the propagator need to be coherent with the semantic of the propagator, and the filtering algorithm is applied "from scratch" (considering current variable domain).
+Second (`CUSTOM_PROPAGATION`), this method is called on incremental propagation. For some complex propagator, such as AllDifferent one, it can be worth to trigger the global filtering algorithm only when **all** domain modification occurring on its variables have been treated. On that case, the propagator can be executed efficiently (every pending events have been considered, internal data structure could have been updated) once (instead of being executed on every single event).
+Most of the time, `FULL_PROPAGATION` covers `CUSTOM_PROPAGATION`, that is, on a call to `CUSTOM_PROPAGATION`, a initialize phase can be avoided.
+
+**Important**: No data structure shoudl be created during the awaking call. 
+
+* `propagate(int vidx, int evtmask)`: this enables to execute filtering algorithm on a variable domain modification. The variable `vidx` has been modified, the maks of the event received (`evtmask`) allows to finely react to the modification. 
+[list of available event type](https://github.com/chocoteam/Galak/blob/develop/solver/src/main/java/solver/variables/EventType.java)  
 
 ## Removed values
 
