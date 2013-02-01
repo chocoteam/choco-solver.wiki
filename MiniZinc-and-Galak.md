@@ -28,7 +28,7 @@ PPS: you can set the $CHOCO_PATH to the correct path to avoid using `-c <dir>` o
 
 With data:
 
-`minizinc -v -G galak ./black-hole.mzn ./9.dzn`
+`mzn2fzn -v -G galak ./black-hole.mzn ./9.dzn`
 
 ## Solve a problem 
 
