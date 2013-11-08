@@ -1,9 +1,11 @@
-Bienvenue dans Galak! Welcome to Galak!
+Welcome to the wiki of Choco3!
 
-[`fr` Modification/Validation du code](https://github.com/chocoteam/Choco3/wiki/Proc%C3%A9dure-de-modification-et-validation-du-code)
-
-[`en` Annotations for propagators](https://github.com/chocoteam/PropAnn/wiki)
+There is not, for the moment, documentation relative to Choco3.
+If you want to help us writing it, or simply suggest some obscure topics you want to be describe, please feel free to participate.
 
 [`en` Solver description](https://github.com/chocoteam/Choco3/wiki/Solver-description)
 
 [`en`MiniZinc and Galak](https://github.com/chocoteam/Choco3/wiki/MiniZinc-and-Galak)
+
+[`en` Hot topics](https://github.com/chocoteam/Choco3/wiki/Hot-topics) 
+
