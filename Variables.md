@@ -1,7 +1,7 @@
 # Variables
-Up to now, Galak includes two types of variables: integer variables and graph variables.
+Up to now, Choco3 includes two types of variables: integer variables and graph variables.
 Set variables should be easily developed from graph variables.
-Real variables are not present currently and should not be included. Instead, a bridge between Galak and IBEX (solver over continuous domains) is planned.
+Real variables are not present currently and should not be included. Instead, a bridge between Choco3 and IBEX (solver over continuous domains) is planned.
 
 ## Integer variables
 
