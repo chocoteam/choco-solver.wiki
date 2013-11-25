@@ -1,6 +1,6 @@
-Galak is a reforging of the constraints solver CHOCO.
-Some elements are reworked while some others remain close to how they were in CHOCO v2.1.3.
-Galak offers a safer and more accurate management of the solver.
+Choco3 is a reforging of the constraints solver Choco2.
+Some elements are reworked while some others remain close to how they were in Choco v2.1.5.
+Choco3 offers a safer and more accurate management of the solver.
 It also includes some new features such as graph variables or search monitors.
 
 # The solver
