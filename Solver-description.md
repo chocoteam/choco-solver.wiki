@@ -17,6 +17,4 @@ The object `Solver` is the key component. It is built as following:
 
 [Branchings](https://github.com/chocoteam/Choco3/wiki/Branchings)
 
-[Propagation](https://github.com/chocoteam/Choco3/wiki/Propagation) 
-
 [Resolution](https://github.com/chocoteam/Choco3/wiki/Resolution)
