@@ -104,7 +104,7 @@ For instance, to observe removed values from integer variables:
 
 Obviously, the propagation condition should be include remove mask.
    
-```java 
+```java
    // ... in the propagate(int vidx, int evtmask)
    idms[varIdx].freeze();
    idms[varIdx].forEach(remProc.set(varIdx), EventType.REMOVE);
