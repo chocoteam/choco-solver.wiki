@@ -3,7 +3,7 @@ Ref.: [Views and Iterators for Generic Constraint Implementations](http://web.it
 Views are particular integer variables, they can be used inside constraints.
 Their domains are implicitly defined by a function and implied variables.
 
-* x is a constante : `IntVar x = Views.fixed(1, solver);`
+* x is a constant : `IntVar x = Views.fixed(1, solver);`
 
 * x  = y + 2 :
 `IntVar x = Views.offset(y, 2);`
