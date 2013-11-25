@@ -3,7 +3,9 @@ A `Constraint` defines its checker through the method `isSatisfied()` and contai
 
 For instance, if we want an integer variable `total` to be equal to the sum of values of variables in the set `vars`, we can use the sum constraint:
 
-`Constraint sum = ConstraintFactory.sum(vars,total,solver);`
+```java
+Constraint sum = ConstraintFactory.sum(vars,total,solver);
+```
 
 If we then want variables in `vars` to take distinct values we create another constraint:
 
