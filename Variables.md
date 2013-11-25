@@ -122,26 +122,3 @@ The good thing is that such a model remains valid en case of vectorial variables
 
 Relation graphs can be seen as a kind of reification but they require only 
 `1` graph variable and `O(1)` propagators running in `O(n^2)` time, whereas a reified approach would imply `n^2` boolean variables and propagators. Moreover, relation graphs treat the problem globally through graph theory's algorithms.
-
-## Sequence diagram of a variable modification
-
-![Cause -> Variable : modify
-loop for each recorder
-Variable -> Recorder : before modification
-Recorder -> Variable:
-end
-alt : inconsistent
-Variable -> Explainer : explain FAIL
-else : consistent
-note over Variable: remove values\n maintain delta\n compute event
-alt : promotion
-note over Variable : forget CAUSE
-end
-loop for each recorder
-Variable -> Recorder : after modification
-note over Recorder: notify
-Recorder -> Variable :
-end
-Variable -> Explainer : explain SUCCESS
-Explainer -> Variable:
-Variable -> Cause: ](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=Q2F1c2UgLT4gVmFyaWFibGUgOiBtb2RpZnkKbG9vcCBmb3IgZWFjaCByZWNvcmRlcgoAIAktPiBSAA4HIDogYmVmb3JlADYGaWNhdGlvbgoAFgkAVQs6CmVuZAphbHQgOiBpbmNvbnNpc3RlbnQASw1FeHBsYWluAFQFZQAGBiBGQUlMCmVsc2UgOiAALAtub3RlIG92ZXIAWAogcmVtb3ZlIHZhbHVlc1xuIG1haW50YWluIGRlbHRhXG4gY29tcHV0ZSBldmVudACBBgdwcm9tbwCBMgUAQRIgOiBmb3JnZXQgQ0FVU0UAgT4FAIFxLmFmdGVyAIIQDgCBMAoAgj8IOiBub3RpZnkAgiQVIACCNAYAggcgU1VDQ0VTUwoAgjkKAIJwDQCDMgwAg3cFOiA&s=modern-blue)
