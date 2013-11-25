@@ -1,19 +1,19 @@
 The package also embedded a FlatZinc parser and constraint descriptions for MiniZinc.
-This page will describe how to prepare your environment and use Galak to solve MiniZinc problems.
+This page will describe how to prepare your environment and use Choco3 to solve MiniZinc problems.
 
 **First**, download and install [G12 MiniZinc distribution version 1.5.1](http://www.g12.csse.unimelb.edu.au/minizinc/download.html) into `/usr/local/minizinc-1.5.1/`.
 
-**Then**, you need to compile the sources of Galak using Maven:
+**Then**, you need to compile the sources of Choco3 using Maven:
 
 `$>mvn clean compile install -DskipTests`
 
 Be sure it produces a JAR file : ./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar, then copy it into the fzn directory: 
 
-`$>cp ./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar ./parser/src/fzn/galak.jar`
+`$>cp ./parser/target/parser-rocs-1.0-SNAPSHOT-with-dep.jar ./parser/src/fzn/choco.jar`
 
 and make a link to the constraint definitions:
 
-`$>ln -s ./parser/src/fzn/lib /usr/local/minizinc-1.5.1/lib/minizinc/galak`
+`$>ln -s ./parser/src/fzn/lib /usr/local/minizinc-1.5.1/lib/minizinc/choco`
 
 **Now** you should be ready to solve Minizinc and Flatzinc instances.
 
@@ -21,30 +21,30 @@ PS: a `$>chmod 755 fzn_choco` can be required to run it.
 
 PPS: you can set the $CHOCO_PATH to the correct path to avoid using `-c <dir>` option.
 
-## Flatzinc a minizinc file using galak:
+## Flatzinc a minizinc file using chooc:
 **Run** the following command:
 
-`mzn2fzn -v -G galak ./alpha.mzn`
+`mzn2fzn -v -G choco ./alpha.mzn`
 
 With data:
 
-`mzn2fzn -v -G galak ./black-hole.mzn ./9.dzn`
+`mzn2fzn -v -G choco ./black-hole.mzn ./9.dzn`
 
 ## Solve a problem 
 
 **Without data**, run the following command:
 
-`minizinc -v -G galak ./alpha.mzn -f /path/to/fzn/fzn_choco --fzn-flags "-c /path/to/fzn/ --time-limit 1000"`
+`minizinc -v -G choco ./alpha.mzn -f /path/to/fzn/fzn_choco --fzn-flags "-c /path/to/fzn/ --time-limit 1000"`
 
-where `/path/to/fzn` is the **absolute** path to the fzn directory in galak distro (`./parser/src/fzn/`); the time limit is in ms.
+where `/path/to/fzn` is the **absolute** path to the fzn directory in choco distro (`./parser/src/fzn/`); the time limit is in ms.
 
 **With data**:
-`minizinc -v -G galak ./black-hole.mzn ./9.dzn -f /path/to/fzn/fzn_choco --fzn-flags "-c /path/to/fzn/ --time-limit 9000"`
+`minizinc -v -G choco ./black-hole.mzn ./9.dzn -f /path/to/fzn/fzn_choco --fzn-flags "-c /path/to/fzn/ --time-limit 9000"`
 
 ## Run benchmarks
 **One** can solve an entire directory of minizinc models.
 Go to `/usr/local/minizinc-1.5.1/benchmarks`:
 
-`./runbenchmarks --mzn2fzn-flags "-G galak" -f /path/to/fzn/fzn_choco --fzn-flags "-c /path/to/fzn/ --time-limit 900000" --check-soln ./black-hole/`
+`./runbenchmarks --mzn2fzn-flags "-G choco" -f /path/to/fzn/fzn_choco --fzn-flags "-c /path/to/fzn/ --time-limit 900000" --check-soln ./black-hole/`
 
 PS: a `$>chmod 755 runbenchmark` can be required to run it.
