@@ -1,7 +1,7 @@
 A propagator filters values from variable domain.
 The following services are required:
-* implementing toString(),
-* implementing isEntailed()
+* implementing `toString()`,
+* implementing `isEntailed()`,
 * setting the priority of the propagator,
 * setting the conditions of propagation,
 * implementing the filtering algorithm.
@@ -12,21 +12,22 @@ A service is optional, advising the propagator of domain modifications.
 
 This method is required for both satisfaction checking and reification.
 It checks the current domains and returns an [ESat](https://github.com/chocoteam/Galak/blob/develop/solver/src/main/java/choco/kernel/ESat.java) object.
-* TRUE : Current domain variable enables to say that the propagator is satisfied (even if all variables are not instantiated) 
+* `TRUE` : Current domain variable enables to say that the propagator is satisfied (even if all variables are not instantiated) 
 
 > X!=Y, and X={1,2}, Y={3,4}.  
 
-* FALSE : Current domain variable enables to say that the propagator is not satisfied.
+* `FALSE` : Current domain variable enables to say that the propagator is not satisfied.
 
 > X==Y, and X={1,2}, Y={3,4}.  
 
-* UNDEFINED : Nothing can be deduce from the current domain state.
+* `UNDEFINED` : Nothing can be deduce from the current domain state.
 
 > X!=Y, and X={1,2}, Y={2,3}.      
 
 At least, a propagator must answer TRUE or FALSE when completely instantiated.
 
-    public ESat isEntailed() {
+```java
+public ESat isEntailed() {
         if ((x.getUB() < y.getLB()) || (y.getUB() < x.getLB()))
             return ESat.TRUE;
         else if (x.instantiated() && y.instantiated() && x.getValue() == y.getValue())
@@ -34,6 +35,7 @@ At least, a propagator must answer TRUE or FALSE when completely instantiated.
         else
             return ESat.UNDEFINED;
     }
+```
 Example of code for [PropNotEqualX_Y](https://github.com/chocoteam/Galak/blob/develop/solver/src/main/java/solver/constraints/propagators/binary/PropNotEqualX_Y.java).
 
 ## Reification
@@ -60,9 +62,11 @@ A propagator reacts on event occurring on its variable.
 One must define the set of depending events, that is, the type of event the propagator can filter on.
 For instance, [PropNotEqualX_Y](https://github.com/chocoteam/Galak/blob/develop/solver/src/main/java/solver/constraints/propagators/binary/PropNotEqualX_Y.java) reacts on instantiation :
 
+```java
     public int getPropagationConditions(int vIdx) {
         return EventType.INSTANTIATE.mask;
     } 
+```
 where `vIdx` is the index of the variable within the propagator. 
 
 More complex code can be executed, enabling dynamic events set. 
@@ -88,6 +92,7 @@ If necessary, a propagator can reach values removed from variables (one or more)
 This is done by declaring DeltaMonitor.
 For instance, to observe removed values from integer variables:
 
+```java
     protected final IIntDeltaMonitor[] idms;
     
     // in the constructor
@@ -95,11 +100,16 @@ For instance, to observe removed values from integer variables:
     for (int i = 0; i < this.vars.length; i++) {
         idms[i] = this.vars[i].monitorDelta(this);
     } 
+```
+
 Obviously, the propagation condition should be include remove mask.
-    // ... in the propagate(int vidx, int evtmask)
+   
+```java 
+   // ... in the propagate(int vidx, int evtmask)
    idms[varIdx].freeze();
    idms[varIdx].forEach(remProc.set(varIdx), EventType.REMOVE);
    idms[varIdx].unfreeze();
+```
 
 The delta monitor defines a method `forEach(IntProcedure proc, EventType eventType)` that take an `IntProcedure` and the mask received as parameters; it applies the `IntProcedure` on every removed values.
 The methods `freeze()` and `unfreeze()` are required to avoid iterating on previously treated values.
