@@ -15,7 +15,7 @@ To be effective, those constraints must be posted to the solver:
 
 An alternative is to create one empty constraint to which we plug some propagators later, as following:
 
-```
+```java
 Constraint c = ConstraintFactory.makeConstraint(solver);
 c.addPropagator(PropagatorFactory.sum(vars,total,c,solver);
 c.addPropagator(PropagatorFactory.allDifferent(vars,c,solver);
