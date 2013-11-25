@@ -9,11 +9,15 @@ Constraint sum = ConstraintFactory.sum(vars,total,solver);
 
 If we then want variables in `vars` to take distinct values we create another constraint:
 
-`Constraint allDiff = ConstraintFactory.allDifferent(vars,solver);`
+```java
+Constraint allDiff = ConstraintFactory.allDifferent(vars,solver);
+```
 
 To be effective, those constraints must be posted to the solver:
 
-`solver.post(sum,allDiff);`
+```java
+solver.post(sum,allDiff);
+```
 
 An alternative is to create one empty constraint to which we plug some propagators later, as following:
 
