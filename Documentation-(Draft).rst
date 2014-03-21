@@ -8,7 +8,7 @@ As the title suggests, this is a draft version of the documentation, which is su
 Contents
 ========
 
-A. `From scratch <From-scratch>`_
+A. From scratch
 
    1. `Installation <installation>`_
    2. `Overview <overview>`_
