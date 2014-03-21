@@ -1,0 +1,6 @@
+Clone wiki
+==========
+
+1. Clone the location like ``git clone git@github.com:chocoteam/choco3.wiki.git``
+
+Tips here: `<https://github.com/wicketstuff/core/wiki/Editing-Wiki-Locally>`_
