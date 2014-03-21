@@ -29,7 +29,7 @@ C. `Solving <solving>`_
 
 D. `Advanced uses <advanced-uses>`_
 
-   1. `Large Neighborhood Search<large-neighborhood-search>`_
+   1. `Large Neighborhood Search <large-neighborhood-search>`_
    2. `Multithreading <multithreading>`_
    3. `Explanation system <explanation-system>`_   
    4. `Search monitors <search-monitors>`_
