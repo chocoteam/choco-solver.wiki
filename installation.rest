@@ -53,8 +53,10 @@ This instruction downloads the dependencies required for Choco3 (such as the `tr
 Maven provides commands to generate files needed for an IDE project setup.
 For example, to create the project files for your favorite IDE:
 
-+ IntelliJ Idea: ``$ mvn idea:idea``
-+ Eclipse: ``$ mvn eclipse:eclipse``
+IntelliJ Idea
+ ``$ mvn idea:idea``
+Eclipse
+ ``$ mvn eclipse:eclipse``
 
 
 .. important:: 
