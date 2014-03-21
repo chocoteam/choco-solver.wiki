@@ -1,0 +1,8 @@
+This page stands for listing useful rst commands
+
+Java code
+~~~~~~~~~
+.. code:: java
+
+ System.out.println("This a java code");
+
