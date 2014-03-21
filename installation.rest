@@ -1,12 +1,62 @@
 Installing Choco3
 =================
 
-Choco3 is a java library based on `java 7 <http://www.oracle.com/technetwork/java/javase/downloads/index.html>`_.
-So, first of all, you need to be make sure that the right version of java is installed.
+Choco3 is a java library based on `Java 7 <http://www.oracle.com/technetwork/java/javase/downloads/index.html>`_.
+First of all, you need to be make sure that the right version of java is installed.
 
-Then, simply add the jar file
+Update the classpath
+~~~~~~~~~~~~~~~~~~~~
+
+Simply add the jar file to the classpath of your project (in cli or in your favorite IDE).
+
+.. code::
+
+  $ java -cp .:choco-3.0.0.jar my.project.Main
+
+Choco is build and managed using `Maven3 <http://maven.apache.org/download.cgi>`_.
+
+As a Maven Dependency
+~~~~~~~~~~~~~~~~~~~~~~
+
+To declare Choco as a dependency of your project, simply update the ``pom.xml`` of your project by adding the following instruction:
+
+.. code :: xml
+
+ <dependency>
+   <groupId>choco</groupId> 
+   <artifactId>choco-solver</artifactId> 
+   <version>3.2.0</version>
+ </dependency>
+
+You need to add a new repository to the list of declared ones in the ``pom.xml`` of your project:
+
+.. code :: xml
+ 
+ <repository>
+   <id>choco.repos</id> 
+   <url>http://www.emn.fr/z-info/choco-repo/mvn/repository/</url>
+ </repository>
 
 
+Compiling sources
+~~~~~~~~~~~~~~~~~
 
-Which JAR file is required?
----------------------------
+As a Maven-based project, Choco can be installed in a few instructions. 
+First, run the following command:
+
+.. code::
+
+  $ mvn install -DskipTests
+
+This instruction downloads the dependencies required for Choco3 (such as the `trove4j <http://trove.starlight-systems.com/>`_ and `logback <http://logback.qos.ch/>`_) then compiles the sources. The instruction ``-DskipTests`` avoids running the tests after compilation (and saves you a couple of hours). Regression tests are run on a private continuous integration server.
+
+Maven provides commands to generate files needed for an IDE project setup.
+For example, to create the project files for your favorite IDE:
+
++ IntelliJ Idea: ``$ mvn idea:idea``
++ Eclipse: ``$ mvn eclipse:eclipse``
+
+
+.. important:: 
+  
+  to be done
