@@ -1,0 +1,12 @@
+Installing Choco3
+=================
+
+Choco3 is a java library based on `java 7 <http://www.oracle.com/technetwork/java/javase/downloads/index.html>`_.
+So, first of all, you need to be make sure that the right version of java is installed.
+
+Then, simply add the jar file
+
+
+
+Which JAR file is required?
+---------------------------
