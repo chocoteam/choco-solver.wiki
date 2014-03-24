@@ -3,7 +3,7 @@
 # -----------------------------------------------------------------------------
 
 project: Choco3 User Guide
-author: Charles Prud'homme, Jean-Guillaume Fages
+author: Charles Prud'homme, Jean-Guillaume Fages, Philippe David
 copyright: ${date %Y}, ${author}
 
 master_doc: content
