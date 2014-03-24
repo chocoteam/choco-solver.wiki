@@ -13,11 +13,29 @@ Simply add the jar file to the classpath of your project (in cli or in your favo
 
   $ java -cp .:choco-3.0.0.jar my.project.Main
 
-Choco is build and managed using `Maven3 <http://maven.apache.org/download.cgi>`_.
+
+Which jar to select ?
+~~~~~~~~~~~~~~~~~~~~~
+
+We provide a zip file which contains the following files:
+
+apidocs-3.x.y.zip   
+ Javadoc of Choco-3.x.y
+choco-solver-3.1.1-jar-with-dependencies.jar
+ An ready-to-use jar file which contains `choco-environment` and `choco-solver` artifacts and dependencies; it enable modeling and solving CP problems. 
+choco-solver-3.x.y-sources.jar
+ The source of the artifacts `choco-environment` and `choco-solver`.
+choco-parser-3.x.y.jar
+ A jar file base on the artifact `choco-parser` without any dependency; it should be selected to input FlatZinc files.
+choco-parser-3.x.y-jar-with-dependencies.jar
+ A ready-to-use jar file which contains the following artifacts: `choco-environment`, `choco-solver` and `choco-parser` and the required dependencies. **This should be the default choice**.   
+choco-samples-3.x.y-sources.jar
+ The source of the artifact `choco-samples` made of problems modeled with Choco.
 
 As a Maven Dependency
 ~~~~~~~~~~~~~~~~~~~~~~
 
+Choco is build and managed using `Maven3 <http://maven.apache.org/download.cgi>`_.
 To declare Choco as a dependency of your project, simply update the ``pom.xml`` of your project by adding the following instruction:
 
 .. code :: xml
@@ -59,6 +77,3 @@ Eclipse
  ``$ mvn eclipse:eclipse``
 
 
-.. important:: 
-  
-  to be done
