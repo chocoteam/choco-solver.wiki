@@ -1,1 +1,0 @@
-[logback for Eclipse](http://logback.qos.ch/consolePlugin.html)
