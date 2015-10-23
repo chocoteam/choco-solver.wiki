@@ -1,1 +1,1 @@
-# Choco-3.2.2 migration guide
+## Major modifications and how to adapt your code 
