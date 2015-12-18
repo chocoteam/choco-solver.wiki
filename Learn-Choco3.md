@@ -171,7 +171,8 @@ The previous problem can be expressed in a different way (but complicated and le
 ```java
 BoolVar b1 = c1.reif();
 BoolVar b2 = c2.reif();
-solver.post(SatFactory.addBoolOrArrayEqualTrue(new BoolVar[]{b1, b2});
+solver.post(SatFactory.addTrue(b1);
+solver.post(SatFactory.addTrue(b2);
 ```
 
 # <a name=strategies></a> Strategies
