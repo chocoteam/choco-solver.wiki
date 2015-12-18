@@ -98,7 +98,29 @@ SetVar s1 = VF.set("s1", new int[]{1,2,3,4,5}, new int[]{1,2}, aSolver);
 
 The first argument is the name of the variable, the second is the initial envelope set, the third is the initial kernel set and the last one is the declaring solver.
 
+### Real variable (RealVar)
+
+An set variable declares a domain only composed of `double`s.
+Using such variable in Choco3 requires to install [Ibex](http://www.ibex-lib.org), a C++ library for constraint processing over real numbers. 
+
 # <a name=constraints></a> Constraints
+
+A constraint is a relation between one or more variables of the problem.
+It defines how its variables should be for the constraint to hold.
+All of the constraints posted in a solver must be satisfied.
+
+A constraint is equipped with a set of *propagators*, filtering algorithms, which remove from the constraint's variables values that cannot satisfy the constraint.
+
+***
+For example, consider two variables `x1=[1,4]` and `x2=[1,4]` linked together with a "strictly less" constraint (`x1 < x2`).
+The constraint is satisfied if `x1` is instantiated to a value strictly less than the one assigned to `x2`.
+Then, a simple deduction allows to remove `4` from `x1`.
+Indeed, if `x1` is instantiated to `4`, then there is no value left in the domain of `x2` to satisfy the constraint. In addition, `1` can be removed from `x2`.
+***
+
+
+
+
 
 # <a name=strategies></a> Strategies
 
