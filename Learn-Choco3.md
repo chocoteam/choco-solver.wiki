@@ -115,19 +115,21 @@ A constraint is equipped with a set of *propagators*, filtering algorithms, whic
 
 ***
 **Filtering forbidden values**
-Consider three variables `x1=[1,3]` and `x2=[1,3]` linked together with a "strictly less" constraint : `x1 < x2`.
+Consider three variables `x1=[1,4]` and `x2=[1,4]` linked together with a "strictly less" constraint : `x1 < x2`.
 The constraint is satisfied if `x1` is instantiated to a value strictly less than the one assigned to `x2`.
-Then, a simple deduction allows to remove `3` from `x1`.
+Then, a simple deduction allows to remove `4` from `x1`.
 Indeed, if `x1` is instantiated to `3`, then there is no value left in the domain of `x2` to satisfy the constraint. In addition, `1` can be removed from `x2`.
 ***
 
 When all forbidden values are removed from variables with respect to a constraint, other constraints involving the modified variables should be aware of that modification because they may filter more values too.
+This is called *propagation* and this is managed by the `Solver`.
 
 ***
 **Propagation**
-Consider now the previous example with an additional variable `x3=[1,3]` and an additional "strictly less" constraint : `x2 < x3`. 
+Consider now the previous example with an additional variable `x3=[1,4]` and an additional "strictly less" constraint : `x2 < x3`. After having updated `x1` and `x2` wrt to `x1 < x2`, the filtering algorithm of `x2 < x3` is applied. It removes `1` from `x2` and `3,4` from `x3`. 
+Then `x1 < x2` is informed of `x2` lower bound modification and it removes `3` from `x1`.
+`x2 < x3` cannot remove more values, a *fix point* is reached: no more deductions can be done wrt the constraints and the current state of variables. The domains are thus: `x1=[1,2]`, `x3=[2,3]`, `x3=[3,4]`.   
 ***
-
 
 ### Constraint factory
 
