@@ -35,7 +35,7 @@ A variable is the *unknown* of a problem.
 Each variable is created with an initial domain, explicitly describing the values this variable can be assigned to.
 There are four types of variables in Choco3: *integer variable*, *boolean variable*, *set variable* and *real variable*.
 
-### Integer variable
+### Integer variable (IntVar)
 
 An integer variable declares a domain only composed of `int`s.
 Such a variable is said to be instantiated when its domain is reduced to a single value.
@@ -67,8 +67,36 @@ However, there is no way to make holes in the domain of a *bounded* variable.
 This should be kept in mind when declaring integer variables.
 ***
 
+The `VariableFactory` provides also methods to declare arrays or matrices of integer variables.
 
+### Boolean variable (BoolVar)
 
+An boolean variable is a specific integer variable whom domain is only composed of two values: `0` and `1`.
+When dealing with logical constraint, `0` is `false` and `1` is `true`. 
+
+Here is the code to declare a boolean variable named "b1".
+```java
+// b1 is a boolean variable
+BoolVar x1 = VF.bool("b1", aSolver);
+```
+
+The first argument is the name of the variable and the last one is the declaring solver. 
+
+### Set variable (SetVar)
+
+An set variable declares a domain only composed of `int`s.
+A set variable is composed of two sets: 
+- the *kernel* set which defines the values that **must** belong the instantiated set,
+- the *envelope* set which defines the values that **can** belong the instantiated set.
+
+Such a variable can be instantiated to a (possibly empty) set of values when the two sets are equal.
+
+Here is the code to declare a set variable named "s1". 
+```java
+SetVar s1 = VF.set("s1", new int[]{1,2,3,4,5}, new int[]{1,2}, aSolver);
+```
+
+The first argument is the name of the variable, the second is the initial envelope set, the third is the initial kernel set and the last one is the declaring solver.
 
 # <a name=constraints></a> Constraints
 
