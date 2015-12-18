@@ -14,7 +14,7 @@ However, some aspects of the paradigm are presented here to clarify some points.
 - [Strategies](#strategies)
 - [Resolution](#resolution)
 
-# <a name=solver></a>Solver
+# <a name=solver></a>`Solver`
 
 The `Solver` is the header component in Constraint Programming libraries.
 In Choco3, it stores the variables and constraints which define the problem to solve with but also drives the resolution.
@@ -35,7 +35,7 @@ A variable is the *unknown* of a problem.
 Each variable is created with an initial domain, explicitly describing the values this variable can be assigned to.
 There are four types of variables in Choco3: *integer variable*, *boolean variable*, *set variable* and *real variable*.
 
-### Integer variable (IntVar)
+### Integer variable (`IntVar`)
 
 An integer variable declares a domain only composed of `int`s.
 Such a variable is said to be instantiated when its domain is reduced to a single value.
@@ -69,7 +69,7 @@ This should be kept in mind when declaring integer variables.
 
 The `VariableFactory` provides also methods to declare arrays or matrices of integer variables.
 
-### Boolean variable (BoolVar)
+### Boolean variable (`BoolVar`)
 
 An boolean variable is a specific integer variable whom domain is only composed of two values: `0` and `1`.
 When dealing with logical constraint, `0` is `false` and `1` is `true`. 
@@ -82,7 +82,7 @@ BoolVar x1 = VF.bool("b1", aSolver);
 
 The first argument is the name of the variable and the last one is the declaring solver. 
 
-### Set variable (SetVar)
+### Set variable (`SetVar`)
 
 An set variable declares a domain only composed of `int`s.
 A set variable is composed of two sets: 
@@ -98,7 +98,7 @@ SetVar s1 = VF.set("s1", new int[]{1,2,3,4,5}, new int[]{1,2}, aSolver);
 
 The first argument is the name of the variable, the second is the initial envelope set, the third is the initial kernel set and the last one is the declaring solver.
 
-### Real variable (RealVar)
+### Real variable (`RealVar`)
 
 An set variable declares a domain only composed of `double`s.
 Using such variable in Choco3 requires to install [Ibex](http://www.ibex-lib.org), a C++ library for constraint processing over real numbers. 
