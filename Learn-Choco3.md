@@ -109,29 +109,70 @@ A constraint is a relation between one or more variables of the problem.
 It defines how its variables should be for the constraint to hold.
 All of the constraints posted in a solver must be satisfied.
 
-### Principles 
+## Principles 
+
+### Filtering forbidden values
 
 A constraint is equipped with a set of *propagators*, filtering algorithms, which remove from the constraint's variables values that cannot satisfy the constraint.
 
-***
-**Filtering forbidden values**
 Consider three variables `x1=[1,4]` and `x2=[1,4]` linked together with a "strictly less" constraint : `x1 < x2`.
 The constraint is satisfied if `x1` is instantiated to a value strictly less than the one assigned to `x2`.
 Then, a simple deduction allows to remove `4` from `x1`.
 Indeed, if `x1` is instantiated to `3`, then there is no value left in the domain of `x2` to satisfy the constraint. In addition, `1` can be removed from `x2`.
-***
+
+### Propagation
 
 When all forbidden values are removed from variables with respect to a constraint, other constraints involving the modified variables should be aware of that modification because they may filter more values too.
 This is called *propagation* and this is managed by the `Solver`.
 
-***
-**Propagation**
 Consider now the previous example with an additional variable `x3=[1,4]` and an additional "strictly less" constraint : `x2 < x3`. After having updated `x1` and `x2` wrt to `x1 < x2`, the filtering algorithm of `x2 < x3` is applied. It removes `1` from `x2` and `3,4` from `x3`. 
 Then `x1 < x2` is informed of `x2` lower bound modification and it removes `3` from `x1`.
-`x2 < x3` cannot remove more values, a *fix point* is reached: no more deductions can be done wrt the constraints and the current state of variables. The domains are thus: `x1=[1,2]`, `x3=[2,3]`, `x3=[3,4]`.   
-***
+`x2 < x3` cannot remove more values, a *fix point* is reached: no more deductions can be done wrt the constraints and the current state of variables. 
 
-### Constraint factory
+The domains are thus: `x1=[1,2]`, `x3=[2,3]`, `x3=[3,4]`. 
+
+Even though this example is very simple, it exemplifies how variables are linked together through the constraint network. 
+
+
+## Constraint factories
+
+There exists various constraints, each of them comes with a specific semantic and/or deduction strength.
+Selecting the right combinations of constraints, together with the right domain representation, to express a model is a very important step which prepares the resolution.
+
+As variables can be declared thanks to the `VariableFactory`, there exists factories to declare constraints: `IntConstraintFactory` (or short-named `ICF`) to deal with integer variables, `SetConstraintsFactory` (or short-named `ISF`) to deal with set variables, `SatFactory` to deal with logical expressions (and to a lesser extent `LogicalConstraintFactory`).
+
+For example, the small example presented above is expressed as follow:
+```java
+Solver solver = new Solver("Small example");
+IntVar[] xs = VF.boundedArray("x", 3, 1, 4, solver);
+Constraint c1 = IntConstraintFactory.arithm(xs[0], "<", xs[1]);
+Constraint c2 = ICF.arithm(xs[1], "<", xs[2]);
+```
+
+## Adding constraints to a `Solver`
+
+Creating a constraint is not enough to be taken into account in the solver, it needs to be *posted*.
+```java
+solver.post(c1, c2);
+```
+
+Doing so, the constraint is definitively added to `solver`. 
+
+Unlike variables, constraint factories do not automatically attached constraint to the solver.
+Indeed, it is possible to *reify* a constraint with a boolean variable: 
+- if the constraint is ensured to be always satisfied, the boolean variable is set to `true`, 
+- if the constraint is ensured to be always unsatisfied, the boolean variable is set to `false`.
+
+Reifying a constraint is a two-way path:
+- if the boolean variable is set to `true`, the constraint has to be satisfied,
+- if the boolean variable is set to `false`, the constraint has to be unsatisfied.   
+
+The previous problem can be expressed in a different way (but complicated and less efficient) :
+```java
+BoolVar b1 = c1.reif();
+BoolVar b2 = c2.reif();
+solver.post(SatFactory.addBoolOrArrayEqualTrue(new BoolVar[]{b1, b2});
+```
 
 # <a name=strategies></a> Strategies
 
