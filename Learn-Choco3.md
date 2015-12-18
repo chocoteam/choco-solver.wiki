@@ -125,7 +125,7 @@ When all forbidden values are removed from variables with respect to a constrain
 
 ***
 **Propagation**
-Consider the previous example with an additional variable `x3=[1,3] and an additional "strictly less" constraint : `x2 < x3`
+Consider now the previous example with an additional variable `x3=[1,3]` and an additional "strictly less" constraint : `x2 < x3`. 
 ***
 
 
