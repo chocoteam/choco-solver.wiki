@@ -272,10 +272,13 @@ IntVar[] xs = VF.boundedArray("x", 3, 1, 4, solver);
 solver.post(ICF.arithm(xs[0], "<", xs[1]));
 solver.post(ICF.arithm(xs[1], "<", xs[2]));
 solver.findOptimalSolution(ResolutionPolicy.MINIMIZE, x3);
-if(solver.isFeasible()){
+if(solver.getMeasures().getSolutionCount()>0){
     System.out.printf("%d < %d < %d %n", xs[0].getValue(), xs[1].getValue(), xs[2].getValue());
 }
 ```
+
+**Note that** `solver.getMeasures()` gives access to resolution statistics.
+
 
 There are alternatives to this two methods provided by `Solver`.
 
@@ -353,7 +356,7 @@ Chatterbox.showStatistics(solver);
 // attemp to find a solution to the problem
 solver.findSolution();
 // if the problem is feasible, i.e., a solution has been found
-if(solver.isFeasible()){
+if(solver.getMeasures().getSolutionCount()>0){
     //  print the chessboard on the console
      StringBuilder s = new StringBuilder();
      for (int i = 0; i < n; i++) {         
