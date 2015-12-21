@@ -13,6 +13,7 @@ However, some aspects of the paradigm are presented here to clarify some points.
 - [Constraints](#constraints)
 - [Strategies](#strategies)
 - [Resolution](#resolution)
+- [Sums up it all](#example)
 
 # <a name=solver></a>`Solver`
 
